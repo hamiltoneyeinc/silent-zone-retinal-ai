@@ -1,0 +1,17 @@
+import SilentZoneRetinalAI.OpticalCascade
+import SilentZoneRetinalAI.TriageFrontier
+
+#print axioms SilentZoneRetinalAI.straylight_michelson_exact
+#print axioms SilentZoneRetinalAI.straylight_strict_contrast_drop
+#print axioms SilentZoneRetinalAI.straylight_contrast_factor_bound
+#print axioms SilentZoneRetinalAI.linear_straylight_inversion_exact
+#print axioms SilentZoneRetinalAI.cascade_mtf_monotone
+#print axioms SilentZoneRetinalAI.marechal_tear_anisotropy
+#print axioms SilentZoneRetinalAI.silent_zone_existence
+#print axioms SilentZoneRetinalAI.mixture_sensitivity_drop_exact
+#print axioms SilentZoneRetinalAI.fda_sensitivity_breach_iff
+#print axioms SilentZoneRetinalAI.overread_capacity_ceiling
+#print axioms SilentZoneRetinalAI.capacity_triage_impossible
+#print axioms SilentZoneRetinalAI.required_overread_capacity_bound
+#print axioms SilentZoneRetinalAI.integer_fda_sensitivity_iff
+#print axioms SilentZoneRetinalAI.integer_fda_specificity_iff

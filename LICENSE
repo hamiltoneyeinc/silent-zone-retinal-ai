@@ -1,0 +1,41 @@
+ACADEMIC & NON-COMMERCIAL RESEARCH LICENSE (v1.0)
+
+Copyright (c) 2026 Christopher Hamilton, O.D. All rights reserved.
+
+1. PERMITTED NON-COMMERCIAL & ACADEMIC USE.
+   Subject to the terms of this License, permission is hereby granted, free of
+   charge, solely for non-commercial academic research, scientific peer review,
+   educational study, and independent reproduction of the accompanying manuscript
+   ("The Silent Zone of Retinal AI"), to copy, inspect, execute, and verify the
+   software, Lean 4 proofs, scripts, and data in this repository.
+
+2. PROHIBITED COMMERCIAL USE.
+   You may NOT, without a separate written commercial license agreement executed
+   with the copyright holder:
+   (a) use, copy, modify, integrate, or deploy any portion of this repository
+       for commercial purposes, commercial product development, hosted services,
+       software-as-a-service (SaaS), clinical deployment, medical device or
+       fundus-camera integration, or regulatory pre-submission testing/auditing;
+   (b) use this repository or its optical-cascade or triage pipelines to train,
+       fine-tune, benchmark, calibrate, or validate any commercial AI model or
+       proprietary medical software; or
+   (c) redistribute this repository or derivative works commercially.
+
+3. NO PATENT LICENSE GRANTED — PATENT PENDING.
+   NO PATENT LICENSE OR PATENT RIGHTS — EXPRESS, IMPLIED, BY ESTOPPEL, OR
+   OTHERWISE — ARE GRANTED UNDER THIS LICENSE. Patent Pending (U.S. Provisional
+   Patent Application No. 64/217,178, filed December 10, 2026). All patent
+   rights, pending or future patent applications, and commercial rights in the
+   methods, systems, and workflows described in this repository and accompanying
+   manuscript are expressly reserved by Christopher Hamilton, O.D.
+
+4. COMMERCIAL & PATENT LICENSING CONTACT.
+   For commercial licensing, enterprise retinal-AI optical stress-testing
+   audits, OEM integration, or patent licensing inquiries, contact:
+   Christopher Hamilton, O.D. — christopherhamiltonresearch@gmail.com
+
+5. THIRD-PARTY COMPONENTS & DISCLAIMER.
+   Evaluated third-party neural checkpoints (FundusDRGrading, MIT) and upstream
+   dependencies retain their respective original licenses. THIS SOFTWARE IS
+   PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, AND IS
+   NOT AN FDA-CLEARED MEDICAL DEVICE OR CLINICAL DIAGNOSTIC TOOL.

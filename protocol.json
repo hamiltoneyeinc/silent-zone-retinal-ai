@@ -1,0 +1,76 @@
+{
+  "schema": "b3.silent_zone_retinal_ai.protocol.v2",
+  "frozen_date_et": "2026-12-10",
+  "primary_external_cohort": {
+    "dataset": "sngsfydy/Messidor2",
+    "description": "Complete Messidor-2 clinical color fundus cohort (France, N=1,744; 457 referable DR [26.2%], 110 vision-threatening DR [6.3%])",
+    "referable_dr_definition": "ICDR grade >= 2 (moderate NPDR, severe NPDR, or PDR)",
+    "vt_dr_definition": "ICDR grade >= 3 (severe NPDR or PDR)",
+    "zero_leakage_guarantee": "Messidor-2 excluded from training sets (APTOS, EyePACS, IDRiD, DDR) of all four evaluated MIT-licensed checkpoints"
+  },
+  "evaluated_models": [
+    {
+      "id": "resnet50",
+      "repo": "ClementP/FundusDRGrading-resnet50",
+      "family": "Residual CNN (ResNet-50)",
+      "input_px": 512,
+      "trained_on": ["APTOS", "EyePACS", "IDRiD", "DDR"],
+      "license": "MIT"
+    },
+    {
+      "id": "convnext_small",
+      "repo": "ClementP/FundusDRGrading-convnext_small",
+      "family": "Modern Large-Kernel ConvNet (ConvNeXt-Small)",
+      "input_px": 512,
+      "trained_on": ["APTOS", "EyePACS", "IDRiD", "DDR"],
+      "license": "MIT"
+    },
+    {
+      "id": "efficientnet_b0",
+      "repo": "ClementP/FundusDRGrading-efficientnet_b0",
+      "family": "Compound-Scaled CNN (EfficientNet-B0)",
+      "input_px": 512,
+      "trained_on": ["APTOS", "EyePACS", "IDRiD", "DDR"],
+      "license": "MIT"
+    },
+    {
+      "id": "vit_small_dinov2",
+      "repo": "ClementP/FundusDRGrading-vit_small_patch14_dinov2",
+      "family": "Self-Supervised Foundation Vision Transformer (DINOv2-ViT-Small)",
+      "input_px": 518,
+      "trained_on": ["DINOv2 LVD-142M + APTOS, EyePACS, IDRiD, DDR"],
+      "license": "MIT"
+    }
+  ],
+  "conditions_evaluated_on_all_1744": [
+    "clean",
+    "tear_prebreakup_p11",
+    "cataract_mod_s30",
+    "miosis_defocus_1d",
+    "elderly_mild_combo",
+    "elderly_mod_combo",
+    "mitigation_tears_only",
+    "mitigation_tears_plus_linear_comp"
+  ],
+  "threshold_calibration": {
+    "method": "Stratified 5-fold out-of-fold threshold calibration on clean Messidor-2 (target specificity >= 85.0% on each 4-fold training split, applied unchanged to the held-out 5th fold across clean and all optically degraded conditions)",
+    "recalibration_diagnostic": "Out-of-fold degraded threshold recalibration (target specificity >= 85.0%) to decompose total sensitivity collapse into calibration-drift component vs irreducible discriminative loss"
+  },
+  "automated_quality_gate": {
+    "name": "Open Vessel-Sharpness & Green-Channel Contrast RIQS",
+    "calibration_rule": "Out-of-fold 5th percentile of clean Messidor-2 training folds (~95.0% clean pass rate)",
+    "epistemic_boundary": "Automated RIQS does NOT replace prospective masked clinician grading; a 100-exam blinded clinician grading packet is staged separately"
+  },
+  "clinical_safety_benchmark": {
+    "fda_idx_dr_sens_floor": 0.850,
+    "fda_idx_dr_spec_floor": 0.825,
+    "clinic_overread_capacity_caps": [0.05, 0.10, 0.15, 0.20, 0.30]
+  },
+  "kill_gates": {
+    "min_external_images": 1744,
+    "min_clean_auroc_all_4_models": 0.94,
+    "min_silent_zone_sens_drop_pp": 8.0,
+    "formalgen_passed": true,
+    "lean_zero_sorry_std_axioms": true
+  }
+}
