@@ -1,0 +1,114 @@
+{
+  "schema": "b3.silent_zone_retinal_ai.protocol_amendment.v1_1",
+  "amendment_date_et": "2026-12-14",
+  "status": "POST_HOC_EXPLORATORY_AMENDMENT_UPDATED_DURING_V1_1_EXECUTION",
+  "chronology_note": "Initial amendment was drafted after Round 1 audits and prior to v1.1.0 inference (2026-12-14 16:41 UTC); one parquet SHA-256 transcription typo (train-00001-of-00005) was corrected at 16:49 UTC after the initial 111 parity check (16:45 UTC) and early EfficientNet checkpoint (16:47 UTC) prior to full-suite execution. All v1.1.0 extensions are explicitly classified as post-hoc and exploratory.",
+  "preserves_historical_v1_0_0": {
+    "protocol_json_path": "protocol.json",
+    "protocol_json_sha256": "3dcedb3ccd6a0105e94167207784b26821a3981544ff10a461f4d52b2cec2852",
+    "v1_0_0_results_path": "receipts/v1_0_0_b3_results.json",
+    "v1_0_0_results_sha256": "523dff81bcb2a3a0f6399e22e54816b7db436ce9618b62bb7f97a840a38e3b8f"
+  },
+  "v1_0_0_protocol_deviations_disclosed": [
+    {
+      "id": "DEV-01",
+      "criterion": "kill_gates.min_clean_auroc_all_4_models >= 0.94",
+      "observed": {
+        "resnet50": 0.956539,
+        "convnext_small": 0.960638,
+        "efficientnet_b0": 0.958260,
+        "vit_small_dinov2": 0.935633
+      },
+      "verdict": "FAILED_ON_DINOV2",
+      "v1_0_0_bug": "analyze_b3_and_cpsat.py substituted 0.90 instead of the frozen 0.94 criterion and emitted all_passed=true.",
+      "v1_1_0_disposition": "Preserve original 0.94 criterion without retroactive relaxation; record original_protocol_kill_gates_passed=false; retain DINOv2-ViT-Small with full disclosure as the sole self-supervised Vision Transformer architecture; separate computational_integrity_passed from original_protocol_kill_gates_passed."
+    },
+    {
+      "id": "DEV-02",
+      "criterion": "clinical_safety_benchmark.clinic_overread_capacity_caps = [0.05, 0.10, 0.15, 0.20, 0.30]",
+      "observed": "v1.0.0 code added 0.40 capacity cap without amendment.",
+      "v1_1_0_disposition": "Classify 0.40 overread capacity cap explicitly as exploratory extension in all tables and text."
+    },
+    {
+      "id": "DEV-03",
+      "criterion": "mitigation_tears_plus_linear_comp component disclosure",
+      "observed": "optical_physics.linear_straylight_compensate executed three sequential operations: (I) linear straylight inversion, (U) linear unsharp masking, and (B) conditional blue-channel gain (activated on 1,696/1,744 images, capped at 1.35 on 1,529/1,744), while v1.0.0 prose omitted (B).",
+      "v1_1_0_disposition": "Disclose all three operations fully and execute a complete 2^3 factorial ablation (arms 000 through 111) plus a clean-image unsharp control."
+    },
+    {
+      "id": "DEV-04",
+      "criterion": "kill_gates.lean_zero_sorry_std_axioms & formalgen_passed verification",
+      "observed": "v1.0.0 analysis used hardcoded fallback dictionaries rather than parsing live kernel and verifier outputs, and omitted Lean status from all_passed.",
+      "v1_1_0_disposition": "Require live parsed Lean 4.33.1 theorem/axiom logs and verified FormalGen receipt digests (failing closed on missing or altered proof artifacts)."
+    }
+  ],
+  "frozen_provenance_hashes": {
+    "messidor2_hf_repo": "sngsfydy/Messidor2",
+    "messidor2_hf_revision": "9eb332dfccd3276ca17f0a3bfe019e8365baf33a",
+    "messidor2_parquets_sha256": {
+      "train-00000-of-00005-f958d76e75bf705c.parquet": "3a960c50177506b9f9692b98d1d3fd7abfe3cb4906fc5bdb47445f51208a97e6",
+      "train-00001-of-00005-0fa8361ab05b2a45.parquet": "327dedd3279d60b3856c55f4132688a7c8cd85fbcb3660f8f99f7576b70b1f0b",
+      "train-00002-of-00005-104e7730832fa245.parquet": "4b4d6962a4f8574f8a97e32e29e28c16e29da49835733bf57991eb554da9fab8",
+      "train-00003-of-00005-cb00a6475ea4a720.parquet": "f471506585ab3c444da697acf7b1aa9fd68e624a5fb172d546c162f0a33e1b26",
+      "train-00004-of-00005-cc2865183f39af37.parquet": "d2eee4f99f89899524a5b9dd416efadd2c46c7acc0bf0fbafd61011b38d7fad7"
+    },
+    "clean_cache_npz_sha256": "51c6a696a91a3d312e263104d4b47a2ed226d3baf6d7c4003eab7847669c9960",
+    "external_metadata_sha256": {
+      "krause_messidor_data.csv": "bb8bbd82eb4bfddc8a0eb9aa45d84274d814e913534f8027f6a4ff0a310fda72",
+      "messidor2_pairs.csv": "b0c1489e70f76f767470a246a876cffad25f192b186cc2626c30f21bf65c1bdd"
+    },
+    "model_checkpoints": {
+      "efficientnet_b0": {
+        "repo": "ClementP/FundusDRGrading-efficientnet_b0",
+        "revision": "aa5741419b902b6f4d6607e2819a0458682e3a49",
+        "model_safetensors_sha256": "0d9a18b0cb6c90d1f30bf2e66153b368bd7ff0bcb45b6690e8d5ce14fa19f69b"
+      },
+      "resnet50": {
+        "repo": "ClementP/FundusDRGrading-resnet50",
+        "revision": "3500417d130bb41bbe649ef8f85d78e50d7e698e",
+        "model_safetensors_sha256": "99706bd1c0f20c47ab54e0e9a433e5aee7f9fbcaa55879607d9c8d0d47172a7f"
+      },
+      "convnext_small": {
+        "repo": "ClementP/FundusDRGrading-convnext_small",
+        "revision": "6d5834d558df93b5b9a64d1be51ca8b14254a33a",
+        "model_safetensors_sha256": "0bae1cc619f806238c8c28fab477e2512a2506ce3674435f03b21e54310bbfdc"
+      },
+      "vit_small_dinov2": {
+        "repo": "ClementP/FundusDRGrading-vit_small_patch14_dinov2",
+        "revision": "6cb94cf50a620f9090f36b1671627f25d1106684",
+        "model_safetensors_sha256": "9ed3087335267e12d76ab730b2b829ca34885d4c3f7ea61d27f9eff7797b212f"
+      }
+    }
+  },
+  "prespecified_v1_1_0_exploratory_extensions": {
+    "extension_A_factorial_mitigation_ablation": {
+      "description": "Complete 2^3 factorial ablation on mitigation_tears_only forward cascade across binary switches I (straylight inversion s_est=0.25, glare_sigma_frac=0.10), U (unsharp alpha=0.45, sigma=1.6), and B (conditional blue gain b_m/g_m<0.30, cap 1.35), plus clean-image unsharp control.",
+      "new_inference_conditions": [
+        "ablation_iub_000",
+        "ablation_iub_100",
+        "ablation_iub_010",
+        "ablation_iub_001",
+        "ablation_iub_110",
+        "ablation_iub_101",
+        "ablation_iub_011",
+        "clean_unsharp_control"
+      ],
+      "reused_parity_verified_condition": "mitigation_tears_plus_linear_comp (IUB=111)"
+    },
+    "extension_B_composite_severity_sweep": {
+      "description": "Intermediate composite elderly anterior-segment degradation (exact midpoint between elderly_mild_combo and elderly_mod_combo) establishing a 4-point composite dose-response curve (Clean -> Mild -> Intermediate -> Moderate).",
+      "new_inference_conditions": [
+        "elderly_mid_combo"
+      ]
+    },
+    "extension_C_cohort_and_clinical_sensitivity": {
+      "description": "Zero-inference sensitivity analyses: (1) deduplicated unique-image cohort (N=1,740, 455 referable DR); (2) bilateral patient/exam-level grouped 5-fold CV and either-eye clinical screening endpoints (N=872 total exams; N=870 unique patient exams merging 2 exact duplicate bilateral exam pairs); (3) standard referable DR definition including Krause et al. (2018) adjudicated DME (ICDR >= 2 OR adjudicated_dme == 1)."
+    },
+    "extension_D_alternative_quality_gates": {
+      "description": "Zero-inference quality-gate sensitivity analyses across RIQS p1, p2.5, p5, p10, sharpness-only p5, contrast-only p5, and alternative-ranking CP-SAT frontiers."
+    },
+    "extension_E_solver_and_statistical_hardening": {
+      "description": "Require CP-SAT OPTIMAL/INFEASIBLE status exclusively; assert 100% agreement with independent exhaustive distinct-score prefix enumeration; break sensitivity ties by maximizing specificity; report paired common-subset differences with paired 95% CIs alongside condition-specific passing subsets and clinic-mix scenarios (10%, 20%, 30% degraded prevalence)."
+    }
+  }
+}

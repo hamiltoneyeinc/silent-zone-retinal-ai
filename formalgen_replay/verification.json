@@ -1,0 +1,878 @@
+{
+  "schema": "formalgen.composition_verification.v2",
+  "representation": "static_maps",
+  "status": "passed",
+  "errors": [],
+  "obligations": [
+    {
+      "kind": "Lean",
+      "subject": "complete mathematical contract",
+      "status": "passed",
+      "method": "Lean kernel",
+      "detail": "Domains, dimensions, admissible arrows, identities, associativity and composition"
+    },
+    {
+      "kind": "source_identity",
+      "subject": "input bundle",
+      "status": "passed",
+      "method": "SHA256"
+    }
+  ],
+  "receipts": {
+    "lean": {
+      "file": "formalgen_replay/certificate.lean",
+      "source_sha256": "891cabd1554037fa6c87607979cdb513f06dfe0133f1093cd0ec8721cd1b8d48",
+      "returncode": 0,
+      "passed": true,
+      "axioms": {
+        "LeanStaticComposition.ValidParameters": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.ValidO1": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.ValidO2": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.ValidO3": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.map_0": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.map_1": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.Candidate": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.FrozenReference": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.defined_map_0": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.preserves_map_0": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.defined_map_1": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.preserves_map_1": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.defined_reference": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.nonempty_O1": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.nonempty_O2": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.nonempty_O3": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.units_0": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.units_1": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.units_2": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.units_3": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.units_4": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.units_5": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.units_6": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.units_7": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.candidate_equals_reference": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.Parameters": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.identity_O1": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.family_O1": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.identity_O2": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.family_O2": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.identity_O3": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.family_O3": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.admissible_map_0": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.left_identity_map_0": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.right_identity_map_0": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.family_map_0": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.family_map_0_value": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.admissible_map_1": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.left_identity_map_1": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.right_identity_map_1": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.family_map_1": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.family_map_1_value": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.candidate_family": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.candidate_family_value": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.reference_family": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.family_commutes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "LeanStaticComposition.composition_associative": [],
+        "FormalGen.StaticFamily.ofMap_id": [
+          "propext",
+          "Quot.sound"
+        ],
+        "FormalGen.StaticFamily.ofMap_comp": [
+          "propext",
+          "Quot.sound"
+        ],
+        "FormalGen.StaticFamily.ofMap_eq": [
+          "propext",
+          "Quot.sound"
+        ],
+        "FormalGen.StaticFamily.product_fiber": [
+          "propext",
+          "Quot.sound"
+        ],
+        "FormalGen.StaticFamily.copy": [
+          "propext",
+          "Quot.sound"
+        ],
+        "FormalGen.StaticFamily.discard": [
+          "propext",
+          "Quot.sound"
+        ],
+        "FormalGen.StaticFamily.monoidal": [
+          "propext",
+          "Quot.sound"
+        ],
+        "FormalGen.StaticFamily.symmetric": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      "theorems": [
+        "LeanStaticComposition.defined_map_0",
+        "LeanStaticComposition.preserves_map_0",
+        "LeanStaticComposition.defined_map_1",
+        "LeanStaticComposition.preserves_map_1",
+        "LeanStaticComposition.defined_reference",
+        "LeanStaticComposition.nonempty_O1",
+        "LeanStaticComposition.nonempty_O2",
+        "LeanStaticComposition.nonempty_O3",
+        "LeanStaticComposition.units_0",
+        "LeanStaticComposition.units_1",
+        "LeanStaticComposition.units_2",
+        "LeanStaticComposition.units_3",
+        "LeanStaticComposition.units_4",
+        "LeanStaticComposition.units_5",
+        "LeanStaticComposition.units_6",
+        "LeanStaticComposition.units_7",
+        "LeanStaticComposition.candidate_equals_reference",
+        "LeanStaticComposition.identity_O1",
+        "LeanStaticComposition.identity_O2",
+        "LeanStaticComposition.identity_O3",
+        "LeanStaticComposition.left_identity_map_0",
+        "LeanStaticComposition.right_identity_map_0",
+        "LeanStaticComposition.family_map_0_value",
+        "LeanStaticComposition.left_identity_map_1",
+        "LeanStaticComposition.right_identity_map_1",
+        "LeanStaticComposition.family_map_1_value",
+        "LeanStaticComposition.candidate_family_value",
+        "LeanStaticComposition.family_commutes",
+        "LeanStaticComposition.composition_associative"
+      ],
+      "unproved_theorems": [],
+      "stdout": "'LeanStaticComposition.ValidParameters' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.ValidO1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.ValidO2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.ValidO3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.map_0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.map_1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.Candidate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.FrozenReference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.defined_map_0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.preserves_map_0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.defined_map_1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.preserves_map_1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.defined_reference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.nonempty_O1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.nonempty_O2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.nonempty_O3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.units_0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.units_1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.units_2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.units_3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.units_4' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.units_5' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.units_6' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.units_7' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.candidate_equals_reference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.Parameters' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.identity_O1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.family_O1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.identity_O2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.family_O2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.identity_O3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.family_O3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.admissible_map_0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.left_identity_map_0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.right_identity_map_0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.family_map_0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.family_map_0_value' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.admissible_map_1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.left_identity_map_1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.right_identity_map_1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.family_map_1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.family_map_1_value' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.candidate_family' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.candidate_family_value' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.reference_family' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.family_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.composition_associative' does not depend on any axioms\n'FormalGen.StaticFamily.ofMap_id' depends on axioms: [propext, Quot.sound]\n'FormalGen.StaticFamily.ofMap_comp' depends on axioms: [propext, Quot.sound]\n'FormalGen.StaticFamily.ofMap_eq' depends on axioms: [propext, Quot.sound]\n'FormalGen.StaticFamily.product_fiber' depends on axioms: [propext, Quot.sound]\n'FormalGen.StaticFamily.copy' depends on axioms: [propext, Quot.sound]\n'FormalGen.StaticFamily.discard' depends on axioms: [propext, Quot.sound]\n'FormalGen.StaticFamily.monoidal' depends on axioms: [propext, Quot.sound]\n'FormalGen.StaticFamily.symmetric' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    }
+  },
+  "certificate": {
+    "file": "formalgen_replay/certificate.lean",
+    "source_sha256": "891cabd1554037fa6c87607979cdb513f06dfe0133f1093cd0ec8721cd1b8d48",
+    "returncode": 0,
+    "passed": true,
+    "axioms": {
+      "LeanStaticComposition.ValidParameters": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.ValidO1": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.ValidO2": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.ValidO3": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.map_0": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.map_1": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.Candidate": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.FrozenReference": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.defined_map_0": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.preserves_map_0": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.defined_map_1": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.preserves_map_1": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.defined_reference": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.nonempty_O1": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.nonempty_O2": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.nonempty_O3": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.units_0": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.units_1": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.units_2": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.units_3": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.units_4": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.units_5": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.units_6": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.units_7": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.candidate_equals_reference": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.Parameters": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.identity_O1": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.family_O1": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.identity_O2": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.family_O2": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.identity_O3": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.family_O3": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.admissible_map_0": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.left_identity_map_0": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.right_identity_map_0": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.family_map_0": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.family_map_0_value": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.admissible_map_1": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.left_identity_map_1": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.right_identity_map_1": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.family_map_1": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.family_map_1_value": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.candidate_family": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.candidate_family_value": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.reference_family": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.family_commutes": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "LeanStaticComposition.composition_associative": [],
+      "FormalGen.StaticFamily.ofMap_id": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FormalGen.StaticFamily.ofMap_comp": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FormalGen.StaticFamily.ofMap_eq": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FormalGen.StaticFamily.product_fiber": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FormalGen.StaticFamily.copy": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FormalGen.StaticFamily.discard": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FormalGen.StaticFamily.monoidal": [
+        "propext",
+        "Quot.sound"
+      ],
+      "FormalGen.StaticFamily.symmetric": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "theorems": [
+      "LeanStaticComposition.defined_map_0",
+      "LeanStaticComposition.preserves_map_0",
+      "LeanStaticComposition.defined_map_1",
+      "LeanStaticComposition.preserves_map_1",
+      "LeanStaticComposition.defined_reference",
+      "LeanStaticComposition.nonempty_O1",
+      "LeanStaticComposition.nonempty_O2",
+      "LeanStaticComposition.nonempty_O3",
+      "LeanStaticComposition.units_0",
+      "LeanStaticComposition.units_1",
+      "LeanStaticComposition.units_2",
+      "LeanStaticComposition.units_3",
+      "LeanStaticComposition.units_4",
+      "LeanStaticComposition.units_5",
+      "LeanStaticComposition.units_6",
+      "LeanStaticComposition.units_7",
+      "LeanStaticComposition.candidate_equals_reference",
+      "LeanStaticComposition.identity_O1",
+      "LeanStaticComposition.identity_O2",
+      "LeanStaticComposition.identity_O3",
+      "LeanStaticComposition.left_identity_map_0",
+      "LeanStaticComposition.right_identity_map_0",
+      "LeanStaticComposition.family_map_0_value",
+      "LeanStaticComposition.left_identity_map_1",
+      "LeanStaticComposition.right_identity_map_1",
+      "LeanStaticComposition.family_map_1_value",
+      "LeanStaticComposition.candidate_family_value",
+      "LeanStaticComposition.family_commutes",
+      "LeanStaticComposition.composition_associative"
+    ],
+    "unproved_theorems": [],
+    "stdout": "'LeanStaticComposition.ValidParameters' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.ValidO1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.ValidO2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.ValidO3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.map_0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.map_1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.Candidate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.FrozenReference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.defined_map_0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.preserves_map_0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.defined_map_1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.preserves_map_1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.defined_reference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.nonempty_O1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.nonempty_O2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.nonempty_O3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.units_0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.units_1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.units_2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.units_3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.units_4' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.units_5' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.units_6' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.units_7' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.candidate_equals_reference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.Parameters' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.identity_O1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.family_O1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.identity_O2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.family_O2' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.identity_O3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.family_O3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.admissible_map_0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.left_identity_map_0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.right_identity_map_0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.family_map_0' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.family_map_0_value' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.admissible_map_1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.left_identity_map_1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.right_identity_map_1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.family_map_1' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.family_map_1_value' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.candidate_family' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.candidate_family_value' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.reference_family' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.family_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'LeanStaticComposition.composition_associative' does not depend on any axioms\n'FormalGen.StaticFamily.ofMap_id' depends on axioms: [propext, Quot.sound]\n'FormalGen.StaticFamily.ofMap_comp' depends on axioms: [propext, Quot.sound]\n'FormalGen.StaticFamily.ofMap_eq' depends on axioms: [propext, Quot.sound]\n'FormalGen.StaticFamily.product_fiber' depends on axioms: [propext, Quot.sound]\n'FormalGen.StaticFamily.copy' depends on axioms: [propext, Quot.sound]\n'FormalGen.StaticFamily.discard' depends on axioms: [propext, Quot.sound]\n'FormalGen.StaticFamily.monoidal' depends on axioms: [propext, Quot.sound]\n'FormalGen.StaticFamily.symmetric' depends on axioms: [propext, Quot.sound]\n",
+    "stderr": ""
+  },
+  "implementation": {
+    "formalgen/__init__.py": "309b2875a0d6658b2be3802347404c1a9f1d03b6d420f239353734393d739ab1",
+    "formalgen/composition.py": "1c475b58028e90d3fb8cb666392fd529457d464d62705e69ab4055ccc1fbaa68",
+    "formalgen/diagram.py": "047f85480b78862b469ea5c7251fb343a143768e3ff84965b11dfcbe6c7adfeb",
+    "formalgen/discovery.py": "54b45c34f444c2ec0f75f3b966a6cb966391673a2515c946a7672cce10dd95f1",
+    "formalgen/fields.py": "0c84db8c59154bede4c9a9eb2214f1114dd57fc45c0b284f318591b49642a28d",
+    "formalgen/genome.py": "122b8c5ba6cf541e3219920c3a49acb85856351f5726d30c19b192d30862caaf",
+    "formalgen/interpret.py": "c4509295bf648107c55814cb6dd5531a4fedbcb2512e4470376ca7c1ad7fbe76",
+    "formalgen/lean_static.py": "03c2eeffa6978a1fd23e7b77488c62386fe5ba28cc1967a1d03af9139c040374",
+    "formalgen/leanbounds.py": "cca8304bc5125a5e3ddbbc986b8f956b20623414c3010074712527df68b116ab",
+    "formalgen/leanexpr.py": "2b05a38424ee1ff7034b6819d07023cd43c4ddcedfd6326f8da30419a33bb3a9",
+    "formalgen/leangen.py": "b0e1fed33c11c1f330eb2b7a245758688eed698acf39d5e0e6e691ebd5e1aa4f",
+    "formalgen/library.py": "e61358fd277b530743c6bf73391b0253e1bda8428de201a2af8d594e3179bcd9",
+    "formalgen/patterns.py": "b519114be00b3539df53485cc8a238072cc1e456726dcda254461f1ba9942b71",
+    "formalgen/plotting.py": "4fce3622529ef0d28e925079a323eba1ef15254bd74e4906e1fcc0e1dfbb8ed6",
+    "formalgen/prompts.py": "d5820b5cd51e870198a051016ac016bc5a2677ec9ab84787172fd9a7e5c4efc1",
+    "formalgen/simulation.py": "65961773077e69373a93f590801e1923ae080249d39c88b10c0db19253ac6c2c",
+    "formalgen/supervisor.py": "f0e75d2e253e4265a4b51156edde5c7290727d917491dceaeca6adb6435c862d",
+    "formalgen/testing.py": "9e1daa217f208643e2eedddde77ad6284020b906ca8962278f2807e4dd1261f1",
+    "formalgen/verification.py": "dcab4a8c1b862be71a8209df29a326106ecf0c08edec16297ddd4b065a76411b",
+    "lean/Dyn.lean": "ecb248d93233f8cd74d5df0fd1aa0d6e4d31834400e4d307a390e704c6ec50a1",
+    "lean/DynTest.lean": "4940c5d2f5ba38c6bf9e07a58a7a99ade763d54774568b576ace082745540510",
+    "lean/Prelude.lean": "feddc3f630808c3c56435276628c8d3ab093aebcacedb59b352ead93c8d7226b",
+    "lean/Static.lean": "7856450e1aee5734b0a69dbd224893876ed80366510606ee07d3cf4b63bed2d4",
+    "lean/lakefile.lean": "2a4f1396ab16aea4db62f62138347d081575bc10b7ae981d323f265845707131",
+    "formalgen/units.json": "fb9f6a8a326611c13396d8325313bc2e7f22b3fbdaaea6153f67502d5153027e",
+    "pyproject.toml": "a98966a7b6e89f2ee179da35c3d35d4979b7c90c2d22b955b1ce76bcb4106f8f",
+    "lean/lean-toolchain": "e6930c662006db4d6dc76c651d60a608e4f6a18bcfd53e6b0167d70a125285d5",
+    "lean/lake-manifest.json": "facec8f86b1473e5180832d52b6f55c348f340c17dcada6ec6d4d333d79dc18a",
+    "lean/.lake/build/lib/Prelude.olean": "3ce7609891a7d7ccea77b30e448da47b618a3ad59b050b3f3a3c4e783e196739",
+    "lean/.lake/build/lib/Dyn.olean": "32cf8780a95a9a7f3955037c38d8f1a01ccd8bfa91cf7d198048167214103523",
+    "lean/.lake/build/lib/Static.olean": "3b2de41b16651214441305929d25f800b665de4d96ae7fa7aa957bb0afbad4f8"
+  },
+  "categorical": {
+    "objects": [
+      "retinal_and_tear_inputs",
+      "anterior_segment_degraded",
+      "lesion_contrast_and_recovery"
+    ],
+    "morphisms": [
+      "f_anterior_degrade",
+      "f_contrast_and_invert"
+    ],
+    "laws": [
+      "object_identity",
+      "left_identity",
+      "right_identity",
+      "associativity"
+    ],
+    "family_category": "Discrete Parameters \u2964 Type",
+    "declarations": [
+      "LeanStaticComposition.identity_O1",
+      "LeanStaticComposition.family_O1",
+      "LeanStaticComposition.identity_O2",
+      "LeanStaticComposition.family_O2",
+      "LeanStaticComposition.identity_O3",
+      "LeanStaticComposition.family_O3",
+      "LeanStaticComposition.admissible_map_0",
+      "LeanStaticComposition.left_identity_map_0",
+      "LeanStaticComposition.right_identity_map_0",
+      "LeanStaticComposition.family_map_0",
+      "LeanStaticComposition.admissible_map_1",
+      "LeanStaticComposition.left_identity_map_1",
+      "LeanStaticComposition.right_identity_map_1",
+      "LeanStaticComposition.family_map_1",
+      "LeanStaticComposition.family_map_0_value",
+      "LeanStaticComposition.family_map_1_value",
+      "LeanStaticComposition.composition_associative",
+      "LeanStaticComposition.candidate_equals_reference",
+      "LeanStaticComposition.candidate_family",
+      "LeanStaticComposition.candidate_family_value",
+      "LeanStaticComposition.reference_family",
+      "LeanStaticComposition.family_commutes",
+      "FormalGen.StaticFamily.ofMap_id",
+      "FormalGen.StaticFamily.ofMap_comp",
+      "FormalGen.StaticFamily.ofMap_eq",
+      "FormalGen.StaticFamily.product_fiber",
+      "FormalGen.StaticFamily.copy",
+      "FormalGen.StaticFamily.discard",
+      "FormalGen.StaticFamily.monoidal",
+      "FormalGen.StaticFamily.symmetric"
+    ]
+  },
+  "candidate_sha256": "a15b9b5202197109ffd8b84c85f3618a68b64c4c16994a533edbbf7ea626c858",
+  "reference_sha256": "f9598dbe68dc71bfc0203af36748c5793f3495051c14daa2fc48946c3c81f36d",
+  "source_sha256": "a54f6a5b4565b02b095dce1ed2cef739e09aec8d2eafcb48d0445e85cc55a42b",
+  "claim_hash": "4445c5860e70d9f961c5dafef03c7061301de7038543f7996ef9e3ab73af16b0",
+  "engine": "Lean 4 plus mathlib only",
+  "reference": {
+    "conditions": [
+      "n_tear >= 133/100",
+      "n_tear <= 135/100",
+      "s >= 0",
+      "s <= 1/2"
+    ],
+    "dst": "lesion_contrast_and_recovery",
+    "objects": [
+      {
+        "bounds": {
+          "I_hi": [
+            0,
+            "inf"
+          ],
+          "I_lo": [
+            0,
+            "inf"
+          ],
+          "L_bg": [
+            0,
+            "inf"
+          ],
+          "dh_tear": [
+            0,
+            "inf"
+          ]
+        },
+        "conditions": [
+          "dh_tear >= 0",
+          "I_hi >= I_lo",
+          "I_lo >= 0",
+          "L_bg >= 0"
+        ],
+        "fields": {
+          "I_hi": "W/m^2",
+          "I_lo": "W/m^2",
+          "L_bg": "W/m^2",
+          "dh_tear": "m"
+        },
+        "name": "retinal_and_tear_inputs",
+        "scale": "Pre-breakup tear-film thinning and linear retinal lesion radiances"
+      },
+      {
+        "bounds": {
+          "I_hi_v": [
+            0,
+            "inf"
+          ],
+          "I_lo_v": [
+            0,
+            "inf"
+          ],
+          "L_bg_out": [
+            0,
+            "inf"
+          ],
+          "opd_tear": [
+            0,
+            "inf"
+          ]
+        },
+        "conditions": [
+          "opd_tear >= 0",
+          "I_hi_v >= I_lo_v",
+          "I_lo_v >= 0",
+          "L_bg_out >= 0"
+        ],
+        "fields": {
+          "I_hi_v": "W/m^2",
+          "I_lo_v": "W/m^2",
+          "L_bg_out": "W/m^2",
+          "opd_tear": "m"
+        },
+        "name": "anterior_segment_degraded",
+        "scale": "Air-tear OPD and CIE straylight-veiled linear retinal radiances"
+      },
+      {
+        "bounds": {
+          "I_hi_rec": [
+            "-inf",
+            "inf"
+          ],
+          "delta_I_v": [
+            0,
+            "inf"
+          ],
+          "opd_out": [
+            0,
+            "inf"
+          ]
+        },
+        "conditions": [
+          "opd_out >= 0",
+          "delta_I_v >= 0"
+        ],
+        "fields": {
+          "I_hi_rec": "W/m^2",
+          "delta_I_v": "W/m^2",
+          "opd_out": "m"
+        },
+        "name": "lesion_contrast_and_recovery",
+        "scale": "Attenuated linear lesion signal difference and straylight-inverted radiance"
+      }
+    ],
+    "outputs": {
+      "I_hi_rec": "I_hi",
+      "delta_I_v": "(1 - s) * (I_hi - I_lo)",
+      "opd_out": "(n_tear - 1) * dh_tear"
+    },
+    "params": {
+      "n_tear": {
+        "bounds": [
+          1.33,
+          1.35
+        ],
+        "sign": "positive",
+        "unit": "1"
+      },
+      "s": {
+        "bounds": [
+          0.0,
+          0.5
+        ],
+        "sign": "nonnegative",
+        "unit": "1"
+      }
+    },
+    "path": [
+      "f_anterior_degrade",
+      "f_contrast_and_invert"
+    ],
+    "src": "retinal_and_tear_inputs"
+  },
+  "input_genome_hash": null,
+  "diagram_claims": {},
+  "verification_scope": "Nonempty declared domains, original expression definedness, dimensions, admissible arrows, identities, associativity and composition",
+  "supplied_proofs": {
+    "sha256": "509be49b500ca65e1a1fa5cc0d538bdc3d21cbc2aeda34b1773cb342c6aeee6d",
+    "definitions_byte_preserved": true,
+    "theorem_statement_byte_preserved": true,
+    "theorem_statements_byte_preserved": {
+      "LeanStaticComposition.preserves_map_0": true,
+      "LeanStaticComposition.defined_map_1": true,
+      "LeanStaticComposition.preserves_map_1": true,
+      "LeanStaticComposition.nonempty_O1": true,
+      "LeanStaticComposition.candidate_equals_reference": true
+    },
+    "theorem_statements_sha256": {
+      "LeanStaticComposition.preserves_map_0": "841cef7da8cbd9834a71ca42db8d6285de40585c22889239cf40a92109b13233",
+      "LeanStaticComposition.defined_map_1": "2fbb7716e8913a111565e2c8b4401a7a6088e1fe5e0db9007a1d44bf6945ea34",
+      "LeanStaticComposition.preserves_map_1": "6f72e9c8d5be4248add349f992ecc57656ccf61f0b70cbe30f201ddaef026049",
+      "LeanStaticComposition.nonempty_O1": "6b40656d9e972b88081a4547d47318ee687b64653b373324675431fc90c51340",
+      "LeanStaticComposition.candidate_equals_reference": "ad86bea1f7cdba7d9f9dc51c87d94bb6e6189c271a6bcfea02ee9a05ebb539d2"
+    },
+    "theorem_statement_sha256": "90261bf5a48f9e155bfacb3806a9f8b9c1c828fa735e5fe8da7314980724d853"
+  }
+}

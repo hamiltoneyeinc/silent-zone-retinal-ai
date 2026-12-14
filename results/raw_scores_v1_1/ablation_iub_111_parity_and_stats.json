@@ -1,0 +1,15 @@
+{
+  "n_images": 1744,
+  "riqs_max_abs_diff": 0.0,
+  "neural_32_max_abs_diff": {
+    "efficientnet_b0": 1.430511474609375e-06,
+    "resnet50": 0.0,
+    "convnext_small": 0.0,
+    "vit_small_dinov2": 8.344650268554688e-07
+  },
+  "blue_activated_n": 1696,
+  "blue_capped_n": 1529,
+  "blue_scale_mean": 1.3255096477323376,
+  "blue_scale_median": 1.35,
+  "bg_ratio_pre_median": 0.13056490251438052
+}

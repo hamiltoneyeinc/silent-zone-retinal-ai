@@ -1,15 +1,16 @@
 cff-version: 1.2.0
-title: "The Silent Zone of Retinal AI: Machine-Checked Optical Models and Capacity-Constrained Triage Uncover Quality-Passing Sensitivity Drops Across Four Retinal Screening Architectures"
+title: "Quality-Passing Sensitivity Loss in Diabetic Retinopathy AI Under Simulated Anterior-Segment Optical Degradation and Capacity-Constrained Clinical Triage"
 type: software
-message: "Source-available for non-commercial academic research and peer review only (see LICENSE; no commercial or patent license granted)."
+message: "Source-available strictly for non-commercial academic research and peer review (see LICENSE; no commercial use and no patent license granted)."
 authors:
   - family-names: Hamilton
     given-names: Christopher
     name-suffix: "O.D."
     orcid: "https://orcid.org/0009-0007-5367-8615"
-    affiliation: "Hamilton Eye, Brandon & Plant City, FL, USA"
+    affiliation: "Hamilton Eye Inc, Brandon & Plant City, FL, USA"
     email: "christopherhamiltonresearch@gmail.com"
 license: NOASSERTION
-version: "1.0.0"
-date-released: "2026-12-10"
+version: "1.1.0"
+date-released: "2026-12-14"
+doi: "10.5281/zenodo.25206918"
 repository-code: "https://github.com/hamiltoneyeinc/silent-zone-retinal-ai"

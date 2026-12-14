@@ -11,15 +11,16 @@ Links:
 """
 from __future__ import annotations
 
-import json
 import os
+
+import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, os.environ.get("FORMALGEN_BRIDGE_DIR", "./vendor/formalgen_bridge"))
+if os.environ.get("FORMALGEN_WORKSPACE"): sys.path.insert(0, os.environ["FORMALGEN_WORKSPACE"])
 from fgo.verify import make_source_record, run_formalgen_verify
 
-OUT_DIR = Path("./receipts/formalgen_cert")
+OUT_DIR = Path(os.environ.get("B3_BASE_DIR", str(Path(__file__).resolve().parents[1]))) / "formalgen_replay"
 
 
 def build_b3_formalgen_case() -> tuple[dict, dict, dict, dict]:

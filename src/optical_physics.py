@@ -68,8 +68,9 @@ def apply_optical_cascade(
     amber_green_gain: float = 1.0,
     vignette_edge_gain: float = 1.0,
 ) -> np.ndarray:
-    """Apply P11 tear-film blur + defocus + CIE cataract straylight + senile miosis vignetting
-    in linear irradiance space inside the retinal FOV.
+    """Apply anterior-segment tear-film streak blur + spherical defocus + CIE cataract straylight
+    + nuclear lens chromatic attenuation + small-pupil vignetting in relative linear-RGB space
+    inside the detected circular retinal FOV.
 
     Note: for a 512x512 fundus image (~45 deg FOV), 1 pixel ~ 5.3 arcmin (~26 um on retina).
     """
@@ -77,7 +78,7 @@ def apply_optical_cascade(
     raw_mask = (img_u8.max(axis=2) > 10).astype(np.float32)
     lin = srgb_to_linear(img_u8)
 
-    # 1. Optical PSF cascade: P11 anisotropic tear-film streak blur + spherical defocus blur
+    # 1. Optical PSF cascade: anisotropic tear-film streak blur + spherical defocus blur
     sx = float(np.hypot(tear_sigma_x, defocus_sigma))
     sy = float(np.hypot(tear_sigma_y, defocus_sigma))
     if sx > 0.05 or sy > 0.05:
@@ -115,49 +116,83 @@ def linear_straylight_compensate(
     glare_sigma_frac: float = 0.10,
     unsharp_alpha: float = 0.45,
     unsharp_sigma: float = 1.6,
-) -> np.ndarray:
-    """Physics-informed linear-light inverse straylight + gentle high-frequency optical restoration
-    corresponding directly to Lean Theorem `linear_straylight_inversion_exact`.
+    *,
+    enable_straylight_inv: bool = True,
+    enable_unsharp: bool = True,
+    enable_blue_gain: bool = True,
+    return_stats: bool = False,
+) -> np.ndarray | tuple[np.ndarray, dict[str, float | bool | int]]:
+    """Configurable linear-light optical compensation pipeline with explicit I/U/B ablation switches.
+
+    Operations (preserving exact legacy 111 order, mask construction, and uint8 output):
+      I (enable_straylight_inv): approximate linear-light straylight veil inversion with
+        wide-angle masked Gaussian veil estimate (sigma = max(4.0, glare_sigma_frac * min(H, W)))
+        and denominator floor max(1 - s_est, 0.50).
+      U (enable_unsharp): linear-light unsharp masking (alpha = unsharp_alpha, sigma = unsharp_sigma).
+      B (enable_blue_gain): conditional blue-channel white-balance scaling when post-correction
+        FOV mean ratio b_m / g_m < 0.30 (gain capped at 1.35, requiring >500 FOV pixels).
     """
     H, W, _ = img_u8.shape
     raw_mask = (img_u8.max(axis=2) > 10).astype(np.float32)
     lin = srgb_to_linear(img_u8)
 
-    # Estimate veiling luminance L_bg via wide-angle masked blur & invert linear straylight
-    g_sig = max(4.0, glare_sigma_frac * min(H, W))
-    l_bg = _masked_gaussian(lin, raw_mask, sigma=(g_sig, g_sig))
-    # Conservatively cap inversion gain to prevent noise blow-up while restoring linear contrast
-    lin_rec = (lin - s_est * l_bg) / max(1.0 - s_est, 0.50)
-    lin_rec = np.clip(lin_rec, 0.0, 1.0)
+    # I: Wide-angle masked Gaussian veil estimate & approximate linear-light straylight inversion
+    if enable_straylight_inv and s_est > 0.0:
+        g_sig = max(4.0, glare_sigma_frac * min(H, W))
+        l_bg = _masked_gaussian(lin, raw_mask, sigma=(g_sig, g_sig))
+        lin_rec = (lin - s_est * l_bg) / max(1.0 - s_est, 0.50)
+        lin_rec = np.clip(lin_rec, 0.0, 1.0)
+    else:
+        lin_rec = lin.copy()
 
-    # Gentle linear-light optical unsharp compensation for tear/defocus MTF roll-off
-    if unsharp_alpha > 0.0:
+    # U: Linear-light optical unsharp masking for high-frequency MTF roll-off
+    if enable_unsharp and unsharp_alpha > 0.0:
         blur = _masked_gaussian(lin_rec, raw_mask, sigma=(unsharp_sigma, unsharp_sigma))
         lin_rec = np.clip(lin_rec + unsharp_alpha * (lin_rec - blur), 0.0, 1.0)
 
-    # Re-normalize per-channel white-balance slightly against nuclear lens yellowing if blue depleted
+    # B: Conditional blue-channel amplification when short-wavelength lens attenuation depletes b_m / g_m
+    blue_activated = False
+    blue_capped = False
+    blue_scale = 1.0
+    bg_ratio_pre = float("nan")
     m_bool = raw_mask > 0.5
-    if m_bool.sum() > 500:
-        r_m = float(lin_rec[:, :, 0][m_bool].mean()) + 1e-5
+    fov_px = int(m_bool.sum())
+    if fov_px > 500:
         g_m = float(lin_rec[:, :, 1][m_bool].mean()) + 1e-5
         b_m = float(lin_rec[:, :, 2][m_bool].mean()) + 1e-5
-        # Only gently restore severe blue attenuation without distorting natural fundus red/green ratio
-        if b_m / g_m < 0.30:
-            scale_b = min(1.35, 0.30 / (b_m / g_m))
-            lin_rec[:, :, 2] = np.clip(lin_rec[:, :, 2] * scale_b, 0.0, 1.0)
+        bg_ratio_pre = b_m / g_m
+        if enable_blue_gain and bg_ratio_pre < 0.30:
+            blue_activated = True
+            raw_scale = 0.30 / bg_ratio_pre
+            blue_capped = raw_scale >= 1.35
+            blue_scale = min(1.35, raw_scale)
+            lin_rec[:, :, 2] = np.clip(lin_rec[:, :, 2] * blue_scale, 0.0, 1.0)
 
     lin_rec = lin_rec * raw_mask[:, :, None]
-    return linear_to_srgb_u8(lin_rec)
+    out_u8 = linear_to_srgb_u8(lin_rec)
+    if return_stats:
+        px_changed_vs_in = int(np.any(out_u8 != img_u8, axis=2).sum())
+        return out_u8, {
+            "fov_px": fov_px,
+            "bg_ratio_pre": bg_ratio_pre,
+            "blue_activated": blue_activated,
+            "blue_capped": blue_capped,
+            "blue_scale": float(blue_scale),
+            "px_changed_vs_input": px_changed_vs_in,
+        }
+    return out_u8
 
 
 def compute_riqs_features(img_u8: np.ndarray) -> dict[str, float]:
-    """Open, deterministic Retinal Image Quality Score (RIQS) metrics inside circular FOV.
+    """Open, deterministic Retinal Image Quality Score (RIQS) metrics inside eroded circular FOV.
 
-    Captures the clinical cues used by automated fundus image quality gates:
-      1. Green-channel major vessel edge sharpness (normalized Tenengrad gradient energy)
-      2. Retinal FOV green-channel local RMS contrast (95th - 5th percentile / median)
-      3. Illumination uniformity & exposure balance (avoiding under/over-exposed fundus)
-      4. Composite RIQS scalar combining log-sharpness + contrast + exposure.
+    Exact implemented formulas on the green channel g = G / 255 inside the 10-iteration eroded
+    FOV mask (gray = max(R, G, B) > 10; returns zeros if eroded FOV < 500 pixels):
+      1. Sharpness S = percentile_90(hypot(Sobel_x(g), Sobel_y(g))) over eroded FOV pixels.
+      2. Contrast  C = (p95(g) - p05(g)) / max(p95(g) + p05(g), 1e-4) (percentile Michelson-like).
+      3. Exposure  E = clip(1 - |p50(g) - 0.38| / 0.38, 0, 1).
+      4. Composite RIQS = 0.45 * min(S / 0.12, 1.5) + 0.40 * min(C / 0.45, 1.5) + 0.15 * E.
+    Each feature is rounded to 5 decimal places.
     """
     mask = fundus_fov_mask(img_u8, erode_px=10)
     if mask.sum() < 500:
@@ -199,6 +234,11 @@ CLINICAL_CONDITIONS = {
         tear_sigma_x=1.4, tear_sigma_y=0.4, defocus_sigma=1.0,
         straylight_s=0.15, glare_sigma_frac=0.08, amber_blue_gain=0.88, amber_green_gain=0.96,
         vignette_edge_gain=0.70,
+    ),
+    "elderly_mid_combo": dict(
+        tear_sigma_x=1.9, tear_sigma_y=0.45, defocus_sigma=1.2,
+        straylight_s=0.215, glare_sigma_frac=0.09, amber_blue_gain=0.83, amber_green_gain=0.94,
+        vignette_edge_gain=0.64,
     ),
     "elderly_mod_combo": dict(
         tear_sigma_x=2.4, tear_sigma_y=0.5, defocus_sigma=1.4,

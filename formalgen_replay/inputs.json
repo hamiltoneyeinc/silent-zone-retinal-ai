@@ -1,0 +1,315 @@
+{
+  "candidate": {
+    "conditions": [
+      "n_tear >= 133/100",
+      "n_tear <= 135/100",
+      "s >= 0",
+      "s <= 1/2"
+    ],
+    "maps": [
+      {
+        "assignments": {
+          "I_hi_v": "(1 - s) * I_hi + s * L_bg",
+          "I_lo_v": "(1 - s) * I_lo + s * L_bg",
+          "L_bg_out": "L_bg",
+          "opd_tear": "(n_tear - 1) * dh_tear"
+        },
+        "dst": "anterior_segment_degraded",
+        "evidence": [
+          "e_p11_cie_cascade"
+        ],
+        "name": "f_anterior_degrade",
+        "src": "retinal_and_tear_inputs"
+      },
+      {
+        "assignments": {
+          "I_hi_rec": "(I_hi_v - s * L_bg_out) / (1 - s)",
+          "delta_I_v": "I_hi_v - I_lo_v",
+          "opd_out": "opd_tear"
+        },
+        "dst": "lesion_contrast_and_recovery",
+        "evidence": [
+          "e_contrast_inversion"
+        ],
+        "name": "f_contrast_and_invert",
+        "src": "anterior_segment_degraded"
+      }
+    ],
+    "objects": [
+      {
+        "bounds": {
+          "I_hi": [
+            0,
+            "inf"
+          ],
+          "I_lo": [
+            0,
+            "inf"
+          ],
+          "L_bg": [
+            0,
+            "inf"
+          ],
+          "dh_tear": [
+            0,
+            "inf"
+          ]
+        },
+        "conditions": [
+          "dh_tear >= 0",
+          "I_hi >= I_lo",
+          "I_lo >= 0",
+          "L_bg >= 0"
+        ],
+        "fields": {
+          "I_hi": "W/m^2",
+          "I_lo": "W/m^2",
+          "L_bg": "W/m^2",
+          "dh_tear": "m"
+        },
+        "name": "retinal_and_tear_inputs",
+        "scale": "Pre-breakup tear-film thinning and linear retinal lesion radiances"
+      },
+      {
+        "bounds": {
+          "I_hi_v": [
+            0,
+            "inf"
+          ],
+          "I_lo_v": [
+            0,
+            "inf"
+          ],
+          "L_bg_out": [
+            0,
+            "inf"
+          ],
+          "opd_tear": [
+            0,
+            "inf"
+          ]
+        },
+        "conditions": [
+          "opd_tear >= 0",
+          "I_hi_v >= I_lo_v",
+          "I_lo_v >= 0",
+          "L_bg_out >= 0"
+        ],
+        "fields": {
+          "I_hi_v": "W/m^2",
+          "I_lo_v": "W/m^2",
+          "L_bg_out": "W/m^2",
+          "opd_tear": "m"
+        },
+        "name": "anterior_segment_degraded",
+        "scale": "Air-tear OPD and CIE straylight-veiled linear retinal radiances"
+      },
+      {
+        "bounds": {
+          "I_hi_rec": [
+            "-inf",
+            "inf"
+          ],
+          "delta_I_v": [
+            0,
+            "inf"
+          ],
+          "opd_out": [
+            0,
+            "inf"
+          ]
+        },
+        "conditions": [
+          "opd_out >= 0",
+          "delta_I_v >= 0"
+        ],
+        "fields": {
+          "I_hi_rec": "W/m^2",
+          "delta_I_v": "W/m^2",
+          "opd_out": "m"
+        },
+        "name": "lesion_contrast_and_recovery",
+        "scale": "Attenuated linear lesion signal difference and straylight-inverted radiance"
+      }
+    ],
+    "params": {
+      "n_tear": {
+        "bounds": [
+          1.33,
+          1.35
+        ],
+        "sign": "positive",
+        "unit": "1"
+      },
+      "s": {
+        "bounds": [
+          0.0,
+          0.5
+        ],
+        "sign": "nonnegative",
+        "unit": "1"
+      }
+    },
+    "path": [
+      "f_anterior_degrade",
+      "f_contrast_and_invert"
+    ],
+    "routes": []
+  },
+  "reference": {
+    "conditions": [
+      "n_tear >= 133/100",
+      "n_tear <= 135/100",
+      "s >= 0",
+      "s <= 1/2"
+    ],
+    "dst": "lesion_contrast_and_recovery",
+    "objects": [
+      {
+        "bounds": {
+          "I_hi": [
+            0,
+            "inf"
+          ],
+          "I_lo": [
+            0,
+            "inf"
+          ],
+          "L_bg": [
+            0,
+            "inf"
+          ],
+          "dh_tear": [
+            0,
+            "inf"
+          ]
+        },
+        "conditions": [
+          "dh_tear >= 0",
+          "I_hi >= I_lo",
+          "I_lo >= 0",
+          "L_bg >= 0"
+        ],
+        "fields": {
+          "I_hi": "W/m^2",
+          "I_lo": "W/m^2",
+          "L_bg": "W/m^2",
+          "dh_tear": "m"
+        },
+        "name": "retinal_and_tear_inputs",
+        "scale": "Pre-breakup tear-film thinning and linear retinal lesion radiances"
+      },
+      {
+        "bounds": {
+          "I_hi_v": [
+            0,
+            "inf"
+          ],
+          "I_lo_v": [
+            0,
+            "inf"
+          ],
+          "L_bg_out": [
+            0,
+            "inf"
+          ],
+          "opd_tear": [
+            0,
+            "inf"
+          ]
+        },
+        "conditions": [
+          "opd_tear >= 0",
+          "I_hi_v >= I_lo_v",
+          "I_lo_v >= 0",
+          "L_bg_out >= 0"
+        ],
+        "fields": {
+          "I_hi_v": "W/m^2",
+          "I_lo_v": "W/m^2",
+          "L_bg_out": "W/m^2",
+          "opd_tear": "m"
+        },
+        "name": "anterior_segment_degraded",
+        "scale": "Air-tear OPD and CIE straylight-veiled linear retinal radiances"
+      },
+      {
+        "bounds": {
+          "I_hi_rec": [
+            "-inf",
+            "inf"
+          ],
+          "delta_I_v": [
+            0,
+            "inf"
+          ],
+          "opd_out": [
+            0,
+            "inf"
+          ]
+        },
+        "conditions": [
+          "opd_out >= 0",
+          "delta_I_v >= 0"
+        ],
+        "fields": {
+          "I_hi_rec": "W/m^2",
+          "delta_I_v": "W/m^2",
+          "opd_out": "m"
+        },
+        "name": "lesion_contrast_and_recovery",
+        "scale": "Attenuated linear lesion signal difference and straylight-inverted radiance"
+      }
+    ],
+    "outputs": {
+      "I_hi_rec": "I_hi",
+      "delta_I_v": "(1 - s) * (I_hi - I_lo)",
+      "opd_out": "(n_tear - 1) * dh_tear"
+    },
+    "params": {
+      "n_tear": {
+        "bounds": [
+          1.33,
+          1.35
+        ],
+        "sign": "positive",
+        "unit": "1"
+      },
+      "s": {
+        "bounds": [
+          0.0,
+          0.5
+        ],
+        "sign": "nonnegative",
+        "unit": "1"
+      }
+    },
+    "path": [
+      "f_anterior_degrade",
+      "f_contrast_and_invert"
+    ],
+    "src": "retinal_and_tear_inputs"
+  },
+  "source": {
+    "sources": {
+      "b3_silent_zone_optical_cascade": {
+        "excerpt": "B3 Silent-Zone Retinal AI Anterior-Segment Optical Cascade (SI Units: m, W/m^2, 1): (1) Pre-breakup tear-film local thinning dh_tear >= 0 (m) with refractive index n_tear in [1.33, 1.35] (1) induces air-tear optical path difference opd_tear = (n_tear - 1) * dh_tear (m). (2) CIE intraocular cataract straylight fraction s in [0, 0.5] (1) and veiling luminance L_bg >= 0 (W/m^2) transform linear retinal lesion intensities I_hi >= I_lo >= 0 (W/m^2) via I_hi_v = (1 - s) * I_hi + s * L_bg and I_lo_v = (1 - s) * I_lo + s * L_bg, contracting linear lesion signal difference to delta_I_v = (1 - s) * (I_hi - I_lo) >= 0 while permitting exact linear-light straylight inversion I_hi_rec = (I_hi_v - s * L_bg) / (1 - s) = I_hi.",
+        "paper_id": "b3_silent_zone_optical_cascade",
+        "text_sha256": "95b4b2af8d30409761636021f18a52c0322b7316563724f881f4391907ae5753"
+      }
+    }
+  },
+  "representation": "static_maps",
+  "output": "formalgen_replay",
+  "previous": null,
+  "proofs": {
+    "helpers": [],
+    "proofs": {
+      "LeanStaticComposition.candidate_equals_reference": "simp only [Candidate, FrozenReference, map_0, map_1]\nsimp only [ValidParameters] at hp\nrcases hp with \u27e8_, _, _, _, _, hp5, _\u27e9\nhave h1ms : (1 : \u211d) - p.c1 \u2260 0 := by linarith\next\n\u00b7 field_simp [h1ms]\n\u00b7 ring\n\u00b7 ring",
+      "LeanStaticComposition.defined_map_1": "simp only [ValidParameters] at hp\nrcases hp with \u27e8_, _, _, _, _, hp5, _\u27e9\nlinarith",
+      "LeanStaticComposition.nonempty_O1": "refine \u27e8\u27e81337 / 1000, 1 / 4\u27e9, \u27e81 / 2, 1 / 5, 3 / 10, 1 / 1000000\u27e9, ?_\u27e9\nnorm_num [ValidParameters, ValidO1]",
+      "LeanStaticComposition.preserves_map_0": "simp only [ValidParameters, ValidO1, ValidO2, map_0] at hp hx \u22a2\nrcases hp with \u27e8_, _, hp2, _, hp4, hp5, _\u27e9\nrcases hx with \u27e8hx0, hx1, hx2, hx3, _, hx5, _\u27e9\nrepeat' apply And.intro\nall_goals nlinarith",
+      "LeanStaticComposition.preserves_map_1": "simp only [ValidO2, ValidO3, map_1] at hx \u22a2\nrcases hx with \u27e8_, _, _, hx3, _, hx5, _\u27e9\nrepeat' apply And.intro\nall_goals linarith"
+    }
+  }
+}

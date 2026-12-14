@@ -32,7 +32,7 @@ from optical_physics import (
     linear_straylight_compensate,
 )
 
-BASE = Path(__file__).resolve().parent.parent
+BASE = Path(os.environ.get("B3_BASE_DIR", str(Path(__file__).resolve().parents[1])))
 RAW_DIR = BASE / "receipts" / "raw_scores"
 RAW_DIR.mkdir(parents=True, exist_ok=True)
 CACHE_CLEAN = BASE / "data" / "messidor2_512_clean.npz"

@@ -1,0 +1,12 @@
+{
+  "accept_error": null,
+  "accepted": true,
+  "certificate_sha256": "891cabd1554037fa6c87607979cdb513f06dfe0133f1093cd0ec8721cd1b8d48",
+  "num_axioms_audited": 55,
+  "num_theorems": 29,
+  "output_dir": "formalgen_replay",
+  "status": "passed",
+  "supplemental_units_sha256": "4740c3c5b33c43aa6e6f2b4ac7d1c412e841fe4eddd697cd1cd10c015e5e84be",
+  "vendor_clean": true,
+  "vendor_commit": "84c9d2a565a9c4be022d13d3ca33522b044030e4"
+}
