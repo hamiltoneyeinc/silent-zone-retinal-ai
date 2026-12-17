@@ -344,9 +344,9 @@ def build_all(res: dict[str, Any], out_dir: Path, zenodo_v11_doi: str) -> dict[s
         )
     abs_re = (
         f"Clean AUROC was {min(cl_aucs):.3f}–{max(cl_aucs):.3f} (DINOv2 {pm('vit_small_dinov2','clean')['auroc']:.3f}, <0.94 gate), "
-        f"sensitivity {min(cl_sens):.1f}%–{max(cl_sens):.1f}%. Across core single/mild perturbations, 53.2%–72.4% passed RIQS (29.2% intermediate; 12.9% moderate), "
-        f"paired sensitivity fell {min(unmit_full_drops):.1f}–{max(unmit_full_drops):.1f} pp (paired passing ≤40.4 pp; "
-        f"condition-specific 40.0 pp, n = 57), and bilateral sensitivity fell below 85.0% in all models on mild elderly optics (73.5%–78.6%). "
+        f"sensitivity {min(cl_sens):.1f}%–{max(cl_sens):.1f}%. RIQS passed 53.2%–72.4% across four single/mild perturbations (29.2% intermediate; 12.9% moderate); "
+        f"across five core unmitigated conditions, paired sensitivity fell {min(unmit_full_drops):.1f}–{max(unmit_full_drops):.1f} pp (passing ≤40.4 pp; "
+        f"condition-specific 40.0 pp, n=57), and bilateral sensitivity fell <85.0% in all models on mild elderly optics (73.5%–78.6%). "
         f"Mean referable-DR scores fell in 20/20 unmitigated cells; {min(mild_full_i2):.1f}%–{max(mild_full_i2):.1f}% of mild full-cohort flips were ICDR 2. "
         f"Monotone-RIQS triage was infeasible at 5%–20% caps under blur/vignetting and elderly composites. {fac_short}"
     )
@@ -446,7 +446,7 @@ def build_all(res: dict[str, Any], out_dir: Path, zenodo_v11_doi: str) -> dict[s
             "To separate calibration drift from threshold-resistant discrimination loss, we also refit out-of-fold thresholds on each "
             "degraded condition (target specificity ≥ 85.0%). Proportions carry nominal 95% Wilson intervals; paired sensitivity "
             "differences on common image sets (full-cohort, passing-only, and factorial arm-to-arm contrasts) use Newcombe Method 10 95% intervals^{20}; "
-            "clean-versus-core-condition and passing-only paired comparisons carry exact two-sided McNemar tests, and the seven clean-versus-core-condition "
+            "clean-versus-condition image-level paired comparisons (full-cohort and passing-only) carry exact two-sided McNemar tests, and the seven clean-versus-core-condition "
             "full-cohort comparisons per model additionally carry 2,000-draw patient-cluster bootstrap intervals (870 exams). For clinical triage, OR-Tools CP-SAT (requiring "
             "strict OPTIMAL or INFEASIBLE status and verified 100% against independent exhaustive distinct-score prefix enumeration) "
             "tested whether any monotone quality-score abstention cutoff respecting all-image overread capacity C ∈ {5%, 10%, 15%, "
@@ -658,7 +658,7 @@ Thank you for your December 11 response inviting full manuscript submission via 
 Autonomous diabetic retinopathy (DR) screening AI systems (beginning with FDA De Novo authorization of IDx-DR, `DEN180001`, and subsequent 510(k) clearances of EyeArt, `K200667`, and AEYE-DS, `K221183`) rely on automated image quality gates to reject ungradable photographs. Yet older primary-care patients with diabetes commonly present with sub-catastrophic anterior-segment optical changes—pre-breakup tear-film irregularity, nuclear/cortical cataract straylight, and senile miosis with mild defocus—that preserve major vascular visibility while eroding subtle microaneurysm contrast.
 
 Evaluating four distinct open-weight DR architectures (`ResNet-50`, `ConvNeXt-Small`, `EfficientNet-B0`, `DINOv2-ViT-Small`) across all 1,744 external Messidor-2 images (457 ICDR ≥ 2; 465 including adjudicated macular edema) and 870 unique bilateral patient exams (309 ICDR ≥ 2), we characterize this quality-passing **Silent Zone**:
-- Across simulated isolated tear streaks, moderate cataract veiling (`s = 0.30`), blur plus vignetting, and mild elderly optics, 53.2%–72.4% of degraded images pass an open sharpness-contrast gate (`RIQS`, 95.0% clean pass; 12.9% moderate elderly), while full-cohort paired sensitivity falls {min(unmit_full_drops):.1f}–{max(unmit_full_drops):.1f} percentage points (common-subset passing drop up to 40.4 percentage points; condition-specific up to 40.0 points, `n = 57`), and bilateral patient-level sensitivity drops below 85.0% across all four models under mild elderly optics (73.5%–78.6%). Mean referable-DR scores shift downward in 20/20 unmitigated cells, with 97.6%–100.0% of mild-elderly flips occurring in moderate NPDR (`ICDR = 2`).
+- Across the four core single and mild perturbations (tear streaks, moderate cataract veiling `s = 0.30`, blur plus vignetting, and mild elderly optics), 53.2%–72.4% of degraded images pass an open sharpness-contrast gate (`RIQS`, 95.0% clean pass; 29.2% exploratory intermediate composite; 12.9% moderate elderly); across all five core unmitigated conditions, full-cohort paired sensitivity falls {min(unmit_full_drops):.1f}–{max(unmit_full_drops):.1f} percentage points (common-subset passing drop up to 40.4 percentage points; condition-specific up to 40.0 points, `n = 57`), and bilateral patient-level sensitivity drops below 85.0% across all four models under mild elderly optics (73.5%–78.6%). Mean referable-DR scores shift downward in 20/20 unmitigated cells, with 97.6%–100.0% of mild-elderly flips occurring in moderate NPDR (`ICDR = 2`).
 - Exhaustive monotone-`RIQS` integer triage (`OR-Tools CP-SAT`, verified 100% by prefix enumeration) proves infeasibility for jointly reaching 85.0% sensitivity and 82.5% specificity at 5%–20% overread caps under blur/vignetting and elderly composites even assuming 100% specialist overread accuracy (explicitly qualified to monotone-`RIQS` ordering, as contrast-only ranking permits `EfficientNet-B0` feasibility at 35.8% capacity).
 - A complete `2³` factorial ablation separates all three linear-light compensation operations—straylight inversion (`I`), unsharp masking (`U`), and conditional blue-channel gain (`B`, activated on 97.2% of images)—plus a clean-image unsharp control, demonstrating why expanding gate acceptance (12.9% to 80.2%) cuts total misses 31%–54% and improves accuracy within previously passing eyes while increasing total accepted-pool false negatives (15–27 to 64–74) under frozen thresholds.
 
@@ -676,7 +676,7 @@ christopherhamiltonresearch@gmail.com
     (out_dir / "01_NEJM_AI_Cover_Letter.md").write_text(cover_md, encoding="utf-8")
     cl_doc = new_doc()
     add_heading(cl_doc, "Cover Letter — NEJM AI Original Article Submission", level=0)
-    for para in cover_md.split("\n\n")[2:]:
+    for para in cover_md.split("\n\n")[1:]:
         clean_p = para.replace("**", "").replace("`", "").replace("*", "")
         add_rich_paragraph(cl_doc, clean_p)
     cl_doc.save(out_dir / "01_NEJM_AI_Cover_Letter.docx")

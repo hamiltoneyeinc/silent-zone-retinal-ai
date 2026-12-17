@@ -35,7 +35,7 @@ typst compile --creation-timestamp 1797379200 paper/paper.typ paper/paper.pdf
 
 | File | SHA-256 |
 |---|---|
-| Preprint, `paper/paper.pdf` | `bdf85c813b5c1701ea4634bebb627a4f5d8f0e6ab7138026d7ed7b5e50d398fa` |
+| Preprint, `paper/paper.pdf` | `58c5dccf6d85117c6f902d081af71921505e132fd3d9ff35ce38a8a0541158a0` |
 | v1.1.0 results, `results/b3_v1_1_results.json` | `9135f07e21f8dd9684425924d634ce74669b74046b0dffdfa9f50db904fa3f0a` |
 | Historical v1.0.0 results, `results/v1_0_0_b3_results.json` | `523dff81bcb2a3a0f6399e22e54816b7db436ce9618b62bb7f97a840a38e3b8f` |
 
