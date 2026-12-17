@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Programmatic Single-Source NEJM AI Original Article Submission Package Builder (v1.1.0).
+"""Programmatic Single-Source NEJM AI Original Article Submission Package Builder (v1.2.0).
 
 Reads 100% of quantitative metrics from receipts/b3_v1_1_results.json and builds:
   - 01_NEJM_AI_Cover_Letter.md & 01_NEJM_AI_Cover_Letter.docx
@@ -495,7 +495,7 @@ def build_all(res: dict[str, Any], out_dir: Path, zenodo_v11_doi: str) -> dict[s
             f"misses from 137–206 to {min(to_fns)}–{max(to_fns)}, while remaining CP-SAT infeasible through 40% capacity (Table 1, "
             f"Table S3). Adding the full three-step compensation bundle (arm 111: I+U+B) further lifted AUROC to 0.900–0.943, cut "
             f"total misses 31%–54% (to 89–95), and restored monotone-RIQS CP-SAT feasibility at 15% (DINOv2) to 30% (CNNs) overread. "
-            f"Crucially, the 2³ factorial ablation (Figure 3B, Table S4) separated all three operations relative to matched mask "
+            f"Crucially, the 2³ factorial ablation (Figure 3B–C, Table S4) separated all three operations relative to matched mask "
             f"control 000 ({a000['riqs_pass_1d']}% pass, 43 images/91 pixels changed vs. native tear removal): straylight inversion "
             f"alone (arm 100) doubled RIQS pass rate to {a100['riqs_pass_1d']}% and shifted full-cohort sensitivity by {i_rng}; "
             f"unsharp masking alone (arm 010) raised pass rate to {a010['riqs_pass_1d']}% with sensitivity change {u_rng}; conditional "
@@ -662,7 +662,7 @@ Evaluating four distinct open-weight DR architectures (`ResNet-50`, `ConvNeXt-Sm
 
 **Mandatory Dual AI Assistance Disclosure:** Multi-model AI assistants (Gemini, OpenAI Codex, Anthropic Claude) assisted software engineering, independent statistical/code auditing, and manuscript editing under full human author oversight and responsibility. No generative AI was used to synthesize, inpaint, or modify clinical fundus photographs; all optical perturbations are deterministic mathematical forward simulations, idealized contrast/mixture inequalities were machine-checked in Lean 4.33.1, and all empirical metrics were computed deterministically in float32 PyTorch and OR-Tools CP-SAT.
 
-**Patent, Competing Interests, and Code Availability Disclosure:** I am a practicing optometrist, owner of Hamilton Eye Inc (Brandon and Plant City, FL), and sole named inventor on U.S. Provisional Patent Application No. `64/217,178` (filed December 10, 2026) covering optics-aware retinal AI quality gating, coupled linear-light compensation and threshold calibration, and capacity-constrained clinical triage. All evaluation scripts, raw score archives, Lean 4 proofs, CP-SAT verifiers, and reproducibility receipts are openly accessible for peer review and non-commercial academic reproduction at `https://github.com/hamiltoneyeinc/silent-zone-retinal-ai` (v1.1.0) and Zenodo ({doi_disp}; concept DOI `https://doi.org/10.5281/zenodo.25076752`; historical v1.0.0 `https://doi.org/10.5281/zenodo.25076753`) under an Academic & Non-Commercial Research License (no commercial use and no patent license granted). A 100-image blinded clinician gradability packet is staged offline and has not yet been human-graded. No external funding supported this study, no protected health information (PHI) was used, and this manuscript has not been published in a peer-reviewed journal and is not under consideration elsewhere (preprint posted on Zenodo).
+**Patent, Competing Interests, and Code Availability Disclosure:** I am a practicing optometrist, owner of Hamilton Eye Inc (Brandon and Plant City, FL), and sole named inventor on U.S. Provisional Patent Application No. `64/217,178` (filed December 10, 2026) covering optics-aware retinal AI quality gating, coupled linear-light compensation and threshold calibration, and capacity-constrained clinical triage. All evaluation scripts, raw score archives, Lean 4 proofs, CP-SAT verifiers, and reproducibility receipts are openly accessible for peer review and non-commercial academic reproduction at `https://github.com/hamiltoneyeinc/silent-zone-retinal-ai` (v1.2.0) and Zenodo ({doi_disp}; concept DOI `https://doi.org/10.5281/zenodo.25076752`; historical v1.1.0 `https://doi.org/10.5281/zenodo.25206918`; v1.0.0 `https://doi.org/10.5281/zenodo.25076753`) under an Academic & Non-Commercial Research License (no commercial use and no patent license granted). A 100-image blinded clinician gradability packet is staged offline and has not yet been human-graded. No external funding supported this study, no protected health information (PHI) was used, and this manuscript has not been published in a peer-reviewed journal and is not under consideration elsewhere (preprint posted on Zenodo).
 
 Sincerely,
 
@@ -700,7 +700,7 @@ christopherhamiltonresearch@gmail.com
     )
     add_rich_paragraph(
         tp_doc,
-        f"Zenodo v1.1.0 DOI: {doi_disp} (concept DOI: https://doi.org/10.5281/zenodo.25076752; historical v1.0.0 DOI: https://doi.org/10.5281/zenodo.25076753; preprint not yet peer reviewed).",
+        f"Zenodo v1.2.0 DOI: {doi_disp} (concept DOI: https://doi.org/10.5281/zenodo.25076752; historical v1.1.0 DOI: https://doi.org/10.5281/zenodo.25206918; v1.0.0 DOI: https://doi.org/10.5281/zenodo.25076753; preprint not yet peer reviewed).",
         bold_prefix="Preprint Archive: ",
     )
     add_heading(tp_doc, "Mandatory Disclosures", level=1)
@@ -721,7 +721,7 @@ christopherhamiltonresearch@gmail.com
     )
     add_rich_paragraph(
         tp_doc,
-        f"All evaluation scripts, raw float32 score archives across all 17 evaluated conditions, Lean 4.33.1 proofs, sanitized FormalGen proof replay files, OR-Tools CP-SAT verifiers, and locked results JSON receipts are available at https://github.com/hamiltoneyeinc/silent-zone-retinal-ai (tag v1.1.0) and Zenodo ({doi_disp}) under an Academic & Non-Commercial Research License (free for peer review and non-commercial academic reproduction; no commercial use and no patent license granted). Evaluated neural checkpoints are MIT-licensed. Messidor-2 fundus images were kindly provided by the Messidor program partners (LaTIM laboratory / ADCIS; https://www.adcis.net/en/third-party/messidor/) and accessed via Hugging Face (sngsfydy/Messidor2, revision 9eb332df) with bilateral exam pairings and Krause et al. adjudicated labels.",
+        f"All evaluation scripts, raw float32 score archives across all 17 evaluated conditions, Lean 4.33.1 proofs, sanitized FormalGen proof replay files, OR-Tools CP-SAT verifiers, and locked results JSON receipts are available at https://github.com/hamiltoneyeinc/silent-zone-retinal-ai (tag v1.2.0) and Zenodo ({doi_disp}) under an Academic & Non-Commercial Research License (free for peer review and non-commercial academic reproduction; no commercial use and no patent license granted). Evaluated neural checkpoints are MIT-licensed. Messidor-2 fundus images were kindly provided by the Messidor program partners (LaTIM laboratory / ADCIS; https://www.adcis.net/en/third-party/messidor/) and accessed via Hugging Face (sngsfydy/Messidor2, revision 9eb332df) with bilateral exam pairings and Krause et al. adjudicated labels.",
         bold_prefix="Data, Code Availability, and Dataset Acknowledgment: ",
     )
     add_rich_paragraph(
@@ -810,13 +810,13 @@ christopherhamiltonresearch@gmail.com
             "Figure_3_fig3_score_drift_decomposition.png",
             "Figure 3. Downward Referable-DR Score Drift and 2³ Factorial Mitigation Ablation. "
             "(A) Mean continuous ICDR-scale score shift on referable-DR images (degraded minus clean) across the five unmitigated optical perturbations; all 20/20 unmitigated model-condition cells shift strictly downward toward healthy. "
-            "(B) Complete 2³ factorial ablation of linear-light compensation after simulated tear-blur removal across binary switches I (straylight inversion), U (unsharp masking), and B (conditional blue-channel gain), showing RIQS pass rate (gray bars, right axis) alongside full-cohort frozen-threshold sensitivity across all four architectures (markers, left axis).",
+            "(B) RIQS pass rate (gray bars) and (C) full-cohort frozen-threshold sensitivity across all four architectures (markers; vertical axis starts at 65%) for the complete 2³ factorial ablation of linear-light compensation after simulated tear-blur removal across binary switches I (straylight inversion), U (unsharp masking), and B (conditional blue-channel gain).",
         ),
         (
             "Figure_4_fig4_capacity_triage_frontier.png",
             "Figure 4. Four-Architecture Monotone-RIQS CP-SAT Triage Feasibility Matrix and Clinic-Mix Tipping Curves. "
             "(A) Exact OR-Tools CP-SAT feasibility count (0/4 to 4/4 architectures jointly achieving ≥ 85.0% sensitivity and ≥ 82.5% specificity assuming 100% specialist overread accuracy, verified by exhaustive prefix enumeration) across prespecified 5%–30% and exploratory 40%* all-image overread caps; infeasible 0/4 cells display the highest achievable sensitivity among the four models. "
-            "(B) Ungated full-cohort sensitivity versus mild-composite degraded share among referable-DR images (α), highlighting an illustrative 10%–30% clinic prevalence band and exact tipping points α* (breach strictly above α*).",
+            "(B) Ungated full-cohort sensitivity (vertical axis starts at 68%) versus mild-composite degraded share among referable-DR images (α), highlighting an illustrative 10%–30% clinic prevalence band and exact tipping points α* (breach strictly above α*).",
         ),
     ]
     ms_doc.add_page_break()
@@ -1193,12 +1193,12 @@ christopherhamiltonresearch@gmail.com
         fp = out_dir / fname
         rows_md.append(f"| {role} | `{fname}` | `{sha256_file(fp)[:16]}…` |")
 
-    guide_md = f"""# NEJM AI ScholarOne Upload Guide (v1.1.0)
+    guide_md = f"""# NEJM AI ScholarOne Upload Guide (v1.2.0)
 
 - **Portal:** https://mc05.manuscriptcentral.com/nejm-ai
 - **Article Type:** `Original Article`
 - **Author Submission Fee:** `$0`
-- **Verified Compliance Counts (checked programmatically December 14, 2026):**
+- **Verified Compliance Counts (checked programmatically for v1.2.0):**
   - **Structured Abstract:** `{abs_prose_wc}` prose words (`{abs_with_lbl_wc}` including section labels; *NEJM AI* cap `≤ 250`)
   - **Main Text (Introduction through Discussion):** `{main_wc}` words (*NEJM AI* cap `≤ 2,700`)
   - **Main Display Items:** `5` combined (`Table 1` + `Figures 1–4`; *NEJM AI* cap `≤ 5`)
@@ -1216,8 +1216,8 @@ christopherhamiltonresearch@gmail.com
 - **Full Title:** `{TITLE}`
 - **Running Title:** `{RUNNING_TITLE}`
 - **Author:** `Christopher Hamilton, O.D.` | ORCID `0009-0007-5367-8615` | `Hamilton Eye Inc, Brandon and Plant City, FL, USA` | `christopherhamiltonresearch@gmail.com`
-- **Preprint DOI (v1.1.0):** `{doi_disp}` (Concept DOI: `https://doi.org/10.5281/zenodo.25076752`; v1.0.0: `https://doi.org/10.5281/zenodo.25076753`)
-- **Code & Score Archive:** `https://github.com/hamiltoneyeinc/silent-zone-retinal-ai` (tag `v1.1.0`; Academic & Non-Commercial Research License)
+- **Preprint DOI (v1.2.0):** `{doi_disp}` (Concept DOI: `https://doi.org/10.5281/zenodo.25076752`; v1.1.0: `https://doi.org/10.5281/zenodo.25206918`; v1.0.0: `https://doi.org/10.5281/zenodo.25076753`)
+- **Code & Score Archive:** `https://github.com/hamiltoneyeinc/silent-zone-retinal-ai` (tag `v1.2.0`; Academic & Non-Commercial Research License)
 - **Patent Disclosure:** `U.S. Provisional Patent Application No. 64/217,178 (filed December 10, 2026)`
 - **Keywords:** `Diabetic retinopathy; Retinal AI safety; Anterior-segment optics; Intraocular straylight; Tear-film breakup; Clinical triage; Image quality assessment`
 """
@@ -1238,11 +1238,11 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", default=str(RESULTS_PATH))
     ap.add_argument("--out-dir", default=str(OUT_DEFAULT))
-    ap.add_argument("--zenodo-v1-1-doi", default="10.5281/zenodo.25206918")
+    ap.add_argument("--zenodo-doi", "--zenodo-v1-1-doi", dest="zenodo_doi", default="10.5281/zenodo.25328571")
     args = ap.parse_args()
 
     res = json.loads(Path(args.results).read_text(encoding="utf-8"))
-    summary = build_all(res, Path(args.out_dir), args.zenodo_v1_1_doi)
+    summary = build_all(res, Path(args.out_dir), args.zenodo_doi)
     print("[NEJM AI PACKAGE OK]", json.dumps(summary, indent=2))
     return 0
 

@@ -204,7 +204,7 @@ def fig2_silent_zone_collapse():
         gate = primary["gate_summary"][condition]
         labels.append(f"{label}\n{gate['pass_gate']['pct_1d']}% pass\nn = {gate['pass_gate_refdr']['k']}")
     ax.set_xticks(range(len(conditions)))
-    ax.set_xticklabels(labels, fontsize=8)
+    ax.set_xticklabels(labels, fontsize=8.5)
     ax.set_xlim(-0.5, len(conditions) - 0.5)
     ax.set_ylim(30, 102)
     ax.set_yticks([40, 60, 80, 100])
@@ -213,7 +213,7 @@ def fig2_silent_zone_collapse():
     add_grid(ax)
     first_mitigated = len(conditions) - len(MITIGATED)
     ax.axvline(first_mitigated - 0.5, linewidth=0.6, color=BLACK, zorder=1)
-    ax.text(first_mitigated + 0.5, 96.5, "Simulated mitigation", ha="center", va="center", fontsize=8)
+    ax.text(first_mitigated + 0.5, 96.5, "Simulated mitigation", ha="center", va="center", fontsize=8.5)
 
     # (b) Full-cohort sensitivity along the composite severity sweep.
     ax = add_axes_inches(fig, 0.60, 0.48, 6.12, 1.82)
@@ -273,7 +273,7 @@ def fig3_score_drift_decomposition():
     ax.bar(range(len(arms)), [arm["riqs_pass_pct"] for arm in arms], 0.60, color=BAR_GRAY, edgecolor=BLACK,
            linewidth=0.6)
     for i, arm in enumerate(arms):
-        ax.text(i, arm["riqs_pass_pct"] + 3, f"{arm['riqs_pass_1d']}%", ha="center", va="bottom", fontsize=8)
+        ax.text(i, arm["riqs_pass_pct"] + 3, f"{arm['riqs_pass_1d']}%", ha="center", va="bottom", fontsize=8.5)
     ax.set_xticks(range(len(arms)))
     ax.set_xticklabels([])
     ax.set_xlim(-0.5, len(arms) - 0.5)
@@ -300,12 +300,12 @@ def fig3_score_drift_decomposition():
 
 
 def fig4_capacity_triage_frontier():
-    fig = plt.figure(figsize=(WIDTH, 5.05))
+    fig = plt.figure(figsize=(WIDTH, 5.25))
 
     # (a) Number of models that meet both criteria at each overread cap.
     frontier = primary["cpsat_frontier"]
     caps = frontier[MODELS[0][0]][TRIAGE_ROWS[0][0]]
-    ax = add_axes_inches(fig, 1.32, 2.98, 5.40, 1.82)
+    ax = add_axes_inches(fig, 1.32, 3.04, 5.40, 1.96)
     for row, (condition, _) in enumerate(TRIAGE_ROWS):
         for col, cap in enumerate(caps):
             cells = [frontier[model][condition][col] for model, _, _, _ in MODELS]
@@ -314,10 +314,11 @@ def fig4_capacity_triage_frontier():
             feasible = sum(cell["feasible"] for cell in cells)
             text = f"{feasible}/{len(MODELS)}"
             if feasible == 0:
-                text += f" (≤{max(cell['max_achievable_sens_pct'] for cell in cells):.1f}%)"
+                best_max = max(cell["max_achievable_sens_pct"] for cell in cells)
+                text += f" ({best_max:.1f}%)"
             ax.add_patch(Rectangle((col - 0.5, row - 0.5), 1, 1, facecolor=FEASIBLE_COLORS[feasible],
                                    edgecolor="white", linewidth=1.0))
-            ax.text(col, row, text, ha="center", va="center", fontsize=8)
+            ax.text(col, row, text, ha="center", va="center", fontsize=8.5)
     for col, cap in enumerate(caps):
         if cap["exploratory_cap"]:
             ax.axvline(col - 0.5, linestyle="--", linewidth=1.0, color=BLACK, zorder=3)
@@ -334,19 +335,23 @@ def fig4_capacity_triage_frontier():
     ax.set_title(f"(a) Models out of {len(MODELS)} that a monotone-RIQS cutoff can bring to criterion")
 
     # (b) Ungated sensitivity as the degraded share of referable images grows.
-    ax = add_axes_inches(fig, 0.60, 0.48, 6.12, 1.80)
+    ax = add_axes_inches(fig, 0.60, 0.48, 6.12, 1.84)
     shares = [int(key.removeprefix("alpha_").removesuffix("pct")) for key in clinic_mix[MODELS[0][0]]["elderly_mild_combo"]]
     low, high = min(shares), max(shares)
     ax.axvspan(low, high, color=BAND_BLUE, linewidth=0, zorder=0)
     handles = []
     for model, label, color, marker in MODELS:
-        alpha = tipping[model]["elderly_mild_combo"]
-        ax.plot([0, 100], [full_sensitivity(model, "clean"), full_sensitivity(model, "elderly_mild_combo")],
+        s_clean = full_sensitivity(model, "clean")
+        s_mild = full_sensitivity(model, "elderly_mild_combo")
+        alpha_exact = 100.0 * (s_clean - REFERENCE) / (s_clean - s_mild)
+        if abs(alpha_exact - tipping[model]["elderly_mild_combo"]) > 0.02:
+            raise ValueError(f"{label}: exact tipping {alpha_exact:.4f}% disagrees with receipt")
+        ax.plot([0, 100], [s_clean, s_mild],
                 color=color, linewidth=1.5, zorder=3)
-        ax.plot([alpha], [REFERENCE], marker=marker, markersize=5.5, color=color, markeredgecolor=BLACK,
+        ax.plot([alpha_exact], [REFERENCE], marker=marker, markersize=5.5, color=color, markeredgecolor=BLACK,
                 markeredgewidth=0.6, zorder=5)
         handles.append(Line2D([], [], color=color, marker=marker, markersize=5.5, markeredgecolor=BLACK,
-                              markeredgewidth=0.6, linewidth=1.5, label=f"{label} (α* ≈ {alpha:.1f}%)"))
+                              markeredgewidth=0.6, linewidth=1.5, label=f"{label} (α* ≈ {alpha_exact:.1f}%)"))
     add_reference(ax)
     handles += [reference_handle(), Patch(facecolor=BAND_BLUE, label=f"Illustrative {low}%–{high}% clinic mix")]
     ax.set_xlim(0, 100)
@@ -357,7 +362,7 @@ def fig4_capacity_triage_frontier():
     ax.set_ylabel("Sensitivity (%)")
     ax.set_title("(b) Ungated sensitivity and tipping points α* under the mild composite")
     add_grid(ax, "both")
-    ax.legend(handles=handles, loc="lower left", fontsize=8, frameon=True, facecolor="white", edgecolor="none",
+    ax.legend(handles=handles, loc="lower left", fontsize=8.5, frameon=True, facecolor="white", edgecolor="none",
               framealpha=1.0, handlelength=2.0, labelspacing=0.3, borderpad=0.3, borderaxespad=0.4)
     save(fig, "fig4_capacity_triage_frontier")
 

@@ -31,8 +31,8 @@
   set table(stroke: none, inset: (x: 4pt, y: 3.4pt), fill: (_, row) => if row > 0 and calc.even(row) { luma(246) } else { none })
   show table: set text(size: 8.4pt)
   show table: set par(justify: false, leading: 0.5em)
-  show bibliography: set text(size: 8.4pt)
-  show bibliography: set par(leading: 0.42em, spacing: 0.42em)
+  show bibliography: set text(size: 8.1pt)
+  show bibliography: set par(leading: 0.38em, spacing: 0.34em)
   align(center)[
     #set par(justify: false)
     #text(size: 15.2pt, weight: "bold", hyphenate: false, title)
@@ -56,7 +56,7 @@
 #let D = json("paper_data.json")
 #assert(D.at("factorial_available", default: false), message: "Receipts lack the factorial ablation")
 
-// Release placeholders: update VERSION and DATE here. The DOI comes from paper_data.json.
+// Release metadata for v1.2.0. The historical v1.1.0 DOI comes from paper_data.json.
 #let VERSION = "1.2.0"
 #let DATE = "December 17, 2026"
 #let RELEASE_DOI = "10.5281/zenodo.25328571"
@@ -74,7 +74,7 @@
   author_note: [Hamilton Eye Inc, Brandon & Plant City, FL, USA. ORCID 0009-0007-5367-8615. Correspondence: #email. *Preprint v#VERSION, not yet peer reviewed.* Zenodo DOI: #release_doi (concept DOI: 10.5281/zenodo.25076752). *Patent Pending* (U.S. Provisional Patent Application No. 64/217,178, filed December 10, 2026). Released under the Academic & Non-Commercial Research License: no commercial use and no patent license granted. @sec-disclosures gives the full disclosures.],
   date: [#DATE],
   abstract: [
-    Autonomous diabetic retinopathy (DR) screening systems rely on automated image quality gates to reject ungradable photographs. Anterior-segment optical changes in older adults (tear-film irregularity, cataract straylight, and small-pupil defocus) may preserve major vessels while eroding microaneurysm contrast. We test whether such photographs can pass a quality gate while DR models lose sensitivity. We evaluate four open-weight DR models on #R(D, "n_total") Messidor-2 images (#R(D, "n_ref") with referable DR) and #R(D, "n_unique_exams") bilateral patient exams (#R(D, "n_exam_icdr2") referable). The study combines simulated linear-RGB optical degradations, an open sharpness-contrast gate (RIQS), exact triage optimization, and a 2#super[3] factorial mitigation ablation. Clean external AUROC is #R(D, "vit_small_dinov2_clean_auc")–#R(D, "convnext_small_clean_auc"), and DINOv2-ViT-Small (#R(D, "vit_small_dinov2_clean_auc")) misses the prespecified 0.94 criterion. Under simulated degradation, #R(D, "riqs_elderly_mild_combo_pass")%–#R(D, "riqs_cataract_mod_s30_pass")% of images pass RIQS (#R(D, "riqs_elderly_mod_combo_pass")% under moderate elderly optics), while full-cohort sensitivity falls by 7.0–37.2 percentage points (pp). Among passing images, the paired loss reaches 40.4 pp ($n = 57$). Patient-level sensitivity falls below 85.0% in all four models under mild elderly optics (73.5%–78.6%). At overread caps of 5%–20%, no monotone-RIQS abstention policy reaches 85.0% sensitivity under blur with vignetting or under the elderly composites. Bundled image restoration raises acceptance from 12.9% to 80.2% and cuts total misses by 31%–54%, but accepted false negatives rise from 15–27 to 64–74. Quality-pass rate alone therefore does not reflect screening safety. These results come from simulations and motivate optics-aware gating and prospective clinical validation.
+    Autonomous diabetic retinopathy (DR) screening systems rely on automated image quality gates to reject ungradable photographs. Anterior-segment optical changes in older adults (tear-film irregularity, cataract straylight, and small-pupil defocus) may preserve major vessels while eroding microaneurysm contrast. We test whether such photographs can pass a quality gate while DR models lose sensitivity. We evaluate four open-weight DR models on #R(D, "n_total") Messidor-2 images (#R(D, "n_ref") with referable DR) and #R(D, "n_unique_exams") bilateral patient exams (#R(D, "n_exam_icdr2") referable). The study combines simulated linear-RGB optical degradations, an open sharpness-contrast gate (RIQS), exact triage optimization, and a 2#super[3] factorial mitigation ablation. Clean external AUROC is #R(D, "vit_small_dinov2_clean_auc")–#R(D, "convnext_small_clean_auc"), and DINOv2-ViT-Small (#R(D, "vit_small_dinov2_clean_auc")) misses the prespecified 0.94 criterion. Under the four core single and mild degraded conditions, #R(D, "riqs_elderly_mild_combo_pass")%–#R(D, "riqs_cataract_mod_s30_pass")% of images pass RIQS (29.2% under the exploratory intermediate composite and #R(D, "riqs_elderly_mod_combo_pass")% under moderate elderly optics), while full-cohort sensitivity across the five core unmitigated conditions falls by 7.0–37.2 percentage points (pp). Among passing images, the paired loss reaches 40.4 pp ($n = 57$). Patient-level sensitivity falls below 85.0% in all four models under mild elderly optics (73.5%–78.6%). At overread caps of 5%–20%, no monotone-RIQS abstention policy reaches 85.0% sensitivity under blur with vignetting or under the elderly composites. Bundled image restoration raises acceptance from 12.9% to 80.2% and cuts total misses by 31%–54%, but accepted false negatives rise from 15–27 to 64–74. Quality-pass rate alone therefore does not reflect screening safety. These results come from simulations and motivate optics-aware gating and prospective clinical validation.
   ],
   keywords: (
     "Diabetic retinopathy",
@@ -160,11 +160,11 @@ In the primary image-level protocol (N = 1,744), both cutoffs come from stratifi
 
 *Sensitivity analyses.* We repeat the evaluation under four changes: (1) zero-leakage bilateral patient-level 5-fold cross-validation (N = 870 unique patients), where both eyes must pass RIQS and either eye can be positive; (2) deduplicated unique images (N = 1,740); (3) exam-grouped standard referable DR (ICDR ≥ 2 or DME); and (4) alternative open gates (RIQS at p1, p2.5, p5, and p10; sharpness only at p5; contrast only at p5). The first analysis matters because the original image-level folds split 701 fellow-eye pairs across folds. Out-of-fold threshold recalibration on degraded images (training specificity ≥ 85.0%) separates operating-point drift from threshold-resistant loss.
 
-*Statistics.* Proportions carry nominal 95% Wilson confidence intervals (CIs). Paired differences on common image sets use Newcombe Method 10 95% intervals @newcombe1998, 2,000-draw bilateral patient-cluster bootstrap intervals (870 exams), and exact two-sided McNemar tests.
+*Statistics.* Proportions carry nominal 95% Wilson confidence intervals (CIs). Paired differences on common image sets (including both full-cohort comparisons and the passing-only subset on identical positives) use Newcombe Method 10 95% intervals @newcombe1998 and exact two-sided McNemar tests. For the seven clean-versus-core-condition full-cohort comparisons per model, we additionally compute 2,000-draw bilateral patient-cluster bootstrap 95% intervals over the 870 unique exams.
 
 *Triage.* We ask whether any monotone quality-score cutoff, which sends the lowest-scoring images to human overread, can meet both screening criteria within a cap $C$ on the overread share of all images. The caps are 5%, 10%, 15%, 20%, and 30% (prespecified) and 40% (exploratory). The criteria are the integer constraints $100 "TP" >= 85 times 457$ (sensitivity ≥ 85.0%) and $1000 "TN" >= 825 times 1287$ (specificity ≥ 82.5%), and overread is assumed to be 100% accurate. We solve each case with OR-Tools CP-SAT (#R(D, "ortools_ver")) and require a strict `OPTIMAL` or `INFEASIBLE` status. Independent exhaustive enumeration of all distinct-score prefixes cross-verifies 100% of the verdicts.
 
-*Formal checks.* Idealized contrast and mixture-tipping inequalities are checked independently in Lean 4.33.1 @demoura2021 (`SilentZoneRetinalAI`, #R(D, "lean_theorems") theorems, standard axioms only) and with unmodified upstream FormalGen @marom2026 (#R(D, "fg_theorems") theorems, commit #raw(R(D, "fg_commit"))). @app-verification gives the inventory.
+*Formal checks.* Idealized contrast, mixture-tipping, and overread-capacity inequalities are checked in Lean 4.33.1 @demoura2021 (`SilentZoneRetinalAI`, #R(D, "lean_theorems") theorems, standard axioms only), while an unmodified upstream FormalGen replay @marom2026 (#R(D, "fg_theorems") theorems, commit #raw(R(D, "fg_commit"))) independently verifies the idealized forward optical map and linear-light contrast recovery. @app-verification gives the inventory.
 
 = What Passes the Gate?
 
@@ -231,7 +231,7 @@ In the primary image-level protocol (N = 1,744), both cutoffs come from stratifi
 
 *Degraded images.* Most degraded photographs pass the gate, yet sensitivity falls in all four models (@table_main, @fig_collapse). RIQS passes #R(D, "riqs_tear_prebreakup_p11_pass")% of images under tear streaks, #R(D, "riqs_cataract_mod_s30_pass")% under moderate cataract veiling, #R(D, "riqs_miosis_defocus_1d_pass")% under blur with vignetting, and #R(D, "riqs_elderly_mild_combo_pass")% under mild elderly optics. Full-cohort paired sensitivity falls by 9.6–18.8 pp under tear streaks, 7.0–9.8 pp under cataract veiling, 9.8–21.9 pp under blur with vignetting, 11.2–18.2 pp under mild elderly optics, and 22.8–37.2 pp under moderate elderly optics. All 20/20 unmitigated comparisons are significant (exact McNemar $P < 0.001$). For ResNet-50 under tear streaks, for example, the change is #R(D, "resnet50_tear_prebreakup_p11_pdiff_full") pp (Newcombe CI #R(D, "resnet50_tear_prebreakup_p11_pdiff_full_ci")\; cluster bootstrap #R(D, "cboot_resnet50_tear_prebreakup_p11_ci")).
 
-*Passing images only.* The loss persists when we count only referable images that pass RIQS. Their sensitivity drops below 85.0% in 3/4 models under tear streaks and under mild elderly optics, and in 4/4 models under blur with vignetting and under moderate elderly optics. The largest condition-specific drop is #R(D, "worst_sz_drop") pp, for ConvNeXt-Small under moderate elderly optics: #R(D, "convnext_small_elderly_mod_combo_gsens")% (CI #R(D, "convnext_small_elderly_mod_combo_gsens_ci"), $n = 57$) against #R(D, "convnext_small_clean_gsens")% on clean images ($n = 435$). On the identical 57 passing positives, the paired change is #R(D, "convnext_small_elderly_mod_combo_pdiff_gpos") pp (CI #R(D, "convnext_small_elderly_mod_combo_pdiff_gpos_ci")). Of the cases that the model detects when clean, #R(D, "convnext_small_elderly_mod_combo_flip_k")/#R(D, "convnext_small_elderly_mod_combo_flip_n") (#R(D, "convnext_small_elderly_mod_combo_flip_pct")%) flip to a miss.
+*Passing images only.* The loss persists when we count only referable images that pass RIQS. Their sensitivity drops below 85.0% in 3/4 models under tear streaks and under mild elderly optics, and in 4/4 models under blur with vignetting and under moderate elderly optics. The largest condition-specific drop is #R(D, "worst_sz_drop") pp, for ConvNeXt-Small under moderate elderly optics: #R(D, "convnext_small_elderly_mod_combo_gsens")% (CI #R(D, "convnext_small_elderly_mod_combo_gsens_ci"), $n = 57$) against #R(D, "convnext_small_clean_gsens")% on clean images ($n = 435$). On the identical 57 passing positives, the paired change is #R(D, "convnext_small_elderly_mod_combo_pdiff_gpos") pp (Newcombe CI #R(D, "convnext_small_elderly_mod_combo_pdiff_gpos_ci")). Of the cases that the model detects when clean, #R(D, "convnext_small_elderly_mod_combo_flip_k")/#R(D, "convnext_small_elderly_mod_combo_flip_n") (#R(D, "convnext_small_elderly_mod_combo_flip_pct")%) flip to a miss.
 
 #figure(
   image("figures/fig2_silent_zone_collapse.pdf", width: 100%),
@@ -246,7 +246,7 @@ Full-cohort sensitivity declines monotonically from clean through moderate elder
 
 *Patient level.* The results replicate in every sensitivity analysis (@table_sens). At the zero-leakage bilateral patient level (N = 870), clean sensitivity is #R(D, "ex_vit_small_dinov2_clean_sens")%–#R(D, "ex_resnet50_clean_sens")%. Under mild elderly optics, both eyes pass RIQS in #R(D, "ex_riqs_elderly_mild_combo_pass")% of patients ($n =$ #R(D, "ex_riqs_elderly_mild_combo_gpos_n") positive patients). All four models then fall below 85.0%, both in the full cohort (#R(D, "ex_convnext_small_elderly_mild_combo_sens")%–#R(D, "ex_efficientnet_b0_elderly_mild_combo_sens")%) and among patients whose eyes both pass (#R(D, "ex_resnet50_elderly_mild_combo_gsens")%–#R(D, "ex_vit_small_dinov2_elderly_mild_combo_gsens")%).
 
-*Macular edema and duplicates.* Adding the adjudicated DME labels (465/1,744 of all images, 463/1,740 of unique images, 312/870 patients) shifts bilateral sensitivity by #R(D, "dme_bilat_delta_rng") pp and exam-grouped image-level sensitivity by #R(D, "dme_img_delta_rng") pp. No qualitative finding changes. Removing the 4 exact duplicate images (N = 1,740), with refitted or original folds, preserves all primary conclusions.
+*Macular edema and duplicates.* Across the eight core conditions, adding the adjudicated DME labels (465/1,744 of all images, 463/1,740 of unique images, 312/870 patients) shifts bilateral sensitivity by #R(D, "dme_bilat_delta_rng") pp and exam-grouped image-level sensitivity by #R(D, "dme_img_delta_rng") pp. No qualitative finding changes. Removing the 4 exact duplicate images (N = 1,740), with refitted or original folds, preserves all primary conclusions.
 
 *Alternative gates.* Other open gates do not resolve the problem under moderate elderly optics. A sharpness-only gate at p5 rejects 99.9% of images (#R(D, "alt_sharpness_p5_mod_n")/1,744 pass). A contrast-only gate at p5 accepts #R(D, "alt_contrast_p5_mod_n")/1,744 (95.5%), but ConvNeXt-Small sensitivity among them is #R(D, "alt_contrast_p5_conv_gsens")%. Moving the RIQS cutoff from p1 (#R(D, "alt_riqs_p1_mod_n") passing) to p10 (#R(D, "alt_riqs_p10_mod_n") passing) leaves ConvNeXt-Small passing sensitivity at 52.6%–59.0%.
 
@@ -309,7 +309,7 @@ Recalibrating the threshold helps only when the loss is mostly drift. Out-of-fol
 
 == Overread Capacity
 
-Abstention on low RIQS scores cannot restore the criteria within realistic overread budgets (@fig_triage, panel a). CP-SAT proves monotone-RIQS abstention `INFEASIBLE` at caps of 5%–20% in all four models under blur with vignetting and under the mild and moderate elderly composites. Under moderate elderly optics, infeasibility extends through the exploratory 40% cap, where the best achievable sensitivity is 75.3%–84.0%. These verdicts hold even though overread is assumed to be 100% accurate, and exhaustive prefix enumeration verifies 100% of them.
+Abstention on low RIQS scores cannot restore the criteria within realistic overread budgets on the condition-specific cohorts (@fig_triage, panel a). CP-SAT proves monotone-RIQS abstention `INFEASIBLE` at caps of 5%–20% in all four models under blur with vignetting and under the mild and moderate elderly composites. Under moderate elderly optics, infeasibility extends through the exploratory 40% cap, where the best achievable sensitivity is 75.3%–84.0%. These verdicts hold even though overread is assumed to be 100% accurate, and exhaustive prefix enumeration verifies 100% of them.
 
 The impossibility is specific to monotone-RIQS ordering. Ranking by contrast alone makes EfficientNet-B0 feasible at 35.8% abstention (624 images). The result therefore does not rule out other quality scores.
 
@@ -408,9 +408,9 @@ The bundle also admits 319 newly passing positives, and these introduce 58–67 
 
 Across #R(D, "n_total") Messidor-2 eye images and #R(D, "n_unique_exams") unique bilateral patient exams, simulated anterior-segment degradation causes substantial sensitivity loss even in photographs that pass an automated sharpness-contrast gate. Three implications follow for how screening programs use quality gates.
 
-*Gates see vessels, not lesions.* A gate calibrated on clean images has a spatial-frequency mismatch. Gross vascular visibility persists while flips concentrate in moderate nonproliferative DR near the clean decision threshold (#R(D, "mild_pass_icdr2_rng") of RIQS-passing flips and #R(D, "mild_full_icdr2_rng") of full-cohort flips under mild elderly optics). This pattern is consistent with the loss of subtle high-frequency lesion cues while severe-or-worse DR remains largely detected. Our data comprise image-level grades and classifier scores, so they do not establish that mechanism directly.
+*Flips concentrate in moderate NPDR.* A gate calibrated on clean images has a spatial-frequency mismatch. Gross vascular visibility persists while flips concentrate in moderate nonproliferative DR near the clean decision threshold (#R(D, "mild_pass_icdr2_rng") of RIQS-passing flips and #R(D, "mild_full_icdr2_rng") of full-cohort flips under mild elderly optics). This pattern is consistent with the loss of subtle high-frequency lesion cues while severe-or-worse DR remains largely detected. Our data comprise image-level grades and classifier scores, so they do not establish that mechanism directly.
 
-*Pass rate is not a safety metric.* Expanding acceptance can cut total missed cases and improve accuracy on previously passing eyes, yet still increase the absolute number of accepted false negatives at frozen thresholds. Abstention does not close the gap either. When moderate anterior-segment degradation is prevalent, monotone-RIQS abstention alone cannot restore 85.0% sensitivity within realistic primary-care overread budgets of 5%–20%.
+*Pass rate is not a safety metric.* Expanding acceptance can cut total missed cases and improve accuracy on previously passing eyes, yet still increase the absolute number of accepted false negatives at frozen thresholds. Abstention does not close the gap either. Across the tested uniformly degraded cohorts (blur with vignetting and the mild and moderate elderly composites), monotone-RIQS abstention alone cannot restore 85.0% sensitivity within realistic primary-care overread budgets of 5%–20%.
 
 *Clinical next steps.* The AUROC gains from simulated tear-film restoration motivate prospective evaluation of blink standardization or preservative-free artificial tears before image capture in older patients with diabetes. Such a study needs an explicit wait after instillation, because artificial tears transiently blur optics and lower contrast sensitivity immediately after the drop @zhang2013. Image-restoration preprocessing should never be inserted blindly upstream of a locked diagnostic model without paired threshold recalibration and false-negative auditing.
 
@@ -418,7 +418,7 @@ Across #R(D, "n_total") Messidor-2 eye images and #R(D, "n_unique_exams") unique
 
 = Disclosures <sec-disclosures>
 
-*Scope.* This is preprint v#VERSION and is not yet peer reviewed. The anterior-segment perturbations are parameterized relative linear-RGB forward simulations on real Messidor-2 fundus photographs, not prospective paired patient photography. Automated RIQS and its subcomponents do not replace learned quality networks or masked clinician grading, and a staged 100-image blinded clinician gradability packet remains ungraded offline. Lean 4.33.1 (14 theorems) and unmodified upstream FormalGen (29 theorems) check idealized contrast and mixture inequalities under standard axioms only. They do not check neural weights, Python pipelines, or clinical efficacy. The original v1.0.0 criterion, clean AUROC ≥ 0.94 in all four models, failed on DINOv2-ViT-Small (0.9356) and is disclosed as `DEV-01`.
+*Scope.* This is preprint v#VERSION and is not yet peer reviewed. The anterior-segment perturbations are parameterized relative linear-RGB forward simulations on real Messidor-2 fundus photographs, not prospective paired patient photography. Automated RIQS and its subcomponents do not replace learned quality networks or masked clinician grading, and a staged 100-image blinded clinician gradability packet remains ungraded offline. Lean 4.33.1 (14 theorems) checks idealized contrast, mixture-tipping, and overread-capacity inequalities, and unmodified upstream FormalGen (29 theorems) verifies the idealized forward optical map and contrast recovery, both under standard axioms only. They do not check neural weights, Python pipelines, or clinical efficacy. The original v1.0.0 criterion, clean AUROC ≥ 0.94 in all four models, failed on DINOv2-ViT-Small (0.9356) and is disclosed as `DEV-01`.
 
 *Patent and competing interests.* Christopher Hamilton, O.D. is a practicing optometrist, the owner of Hamilton Eye Inc (Brandon & Plant City, FL), and the sole named inventor on U.S. Provisional Patent Application No. 64/217,178 (Patent Pending, filed December 10, 2026). The application covers optics-aware retinal AI quality gating, coupled linear-light compensation and threshold calibration, and capacity-constrained clinical triage.
 
@@ -428,10 +428,12 @@ Across #R(D, "n_total") Messidor-2 eye images and #R(D, "n_unique_exams") unique
 
 *Data credit, funding, and privacy.* The Messidor-2 images were kindly provided by the Messidor program partners (LaTIM laboratory / ADCIS, #messidor_url). The study received no external funding and uses zero protected health information (PHI).
 
-#bibliography("references.bib", title: [References], style: "springer-basic-author-date")
+#bibliography("references.bib", title: [References], style: "harvard-cite-them-right")
 
 #counter(heading).update(0)
 #set heading(numbering: "A.1", supplement: [Appendix])
+#set text(size: 9.2pt)
+#set par(leading: 0.50em, spacing: 0.48em)
 #heading(numbering: none)[Appendix]
 
 = Governance <app-governance>
@@ -463,10 +465,10 @@ The historical v1.0.0 protocol (SHA-256 prefix #raw(R(D, "protocol_sha16"))) and
 
 *Archive.* The release contains the full code, all 17 raw score archives, the Lean proofs, sanitized FormalGen replay files, and the verifier script. It is available on GitHub (#link("https://github.com/hamiltoneyeinc/silent-zone-retinal-ai"), v#VERSION) and Zenodo (#release_doi, with concept DOI 10.5281/zenodo.25076752, historical v1.1.0 DOI #R(D, "zenodo_v1_1_doi"), and v1.0.0 DOI 10.5281/zenodo.25076753). It is Patent Pending (U.S. Provisional Application No. 64/217,178, filed December 10, 2026) and distributed under the Academic & Non-Commercial Research License, with no commercial or patent license granted. The TRIPOD+AI checklist is included in the _NEJM AI_ Supplementary Appendix.
 
-*Reproduction.* Run the following commands from the repository root.
+*Reproduction.* Run the following commands from the repository root (the pinned `--creation-timestamp` reproduces the advertised PDF SHA-256; run `cd lean && lake build` to replay Lean proofs, and if re-running `src/analyze_b3_v1_1.py` from scratch, re-run `src/make_figures.py` afterward to regenerate the v1.2.0 vector PDFs and matching PNGs).
 
 ```bash
 bash verify_b3.sh
 python3 src/make_figures.py
-typst compile paper/paper.typ paper/paper.pdf
+typst compile --creation-timestamp 1797379200 paper/paper.typ paper/paper.pdf
 ```

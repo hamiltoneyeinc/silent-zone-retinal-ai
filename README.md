@@ -16,7 +16,7 @@ Christopher Hamilton, O.D. (ORCID [0009-0007-5367-8615](https://orcid.org/0009-0
 
 Automated quality gates are meant to keep unreadable retinal photographs away from diabetic retinopathy (DR) models. We simulate three common eye-surface and lens problems of older adults (tear-film irregularity, cataract straylight, and small-pupil defocus) on 1,744 Messidor-2 images and test four open-weight DR models.
 
-- **Passing images still lose sensitivity.** Under simulated degradation, 53.2%–72.4% of images pass the gate (12.9% under moderate elderly optics), while full-cohort sensitivity falls by 7.0–37.2 percentage points (pp).
+- **Passing images still lose sensitivity.** Under the four core single and mild simulated degradations, 53.2%–72.4% of images pass the gate (29.2% under the exploratory intermediate composite; 12.9% under moderate elderly optics), while full-cohort sensitivity across the five core unmitigated conditions falls by 7.0–37.2 percentage points (pp).
 - **The loss holds per patient.** Under mild elderly optics, all four models fall below 85.0% sensitivity across 870 bilateral patients (73.5%–78.6%).
 - **Triage by this quality score does not fix it.** At overread caps of 5%–20%, no monotone-RIQS cutoff reaches 85.0% sensitivity under blur with vignetting or under the elderly composites.
 - **Restoration is a trade-off.** The full restoration bundle cuts total misses by 31%–54% but raises accepted false negatives from 15–27 to 64–74.
@@ -28,14 +28,14 @@ Verify the released results, regenerate Figures 2–4, and compile the paper fro
 ```bash
 bash verify_b3.sh
 python3 src/make_figures.py
-typst compile paper/paper.typ paper/paper.pdf
+typst compile --creation-timestamp 1797379200 paper/paper.typ paper/paper.pdf
 ```
 
-`verify_b3.sh` checks the release invariants. It also replays the metrics and CP-SAT verdicts from the stored scores if the packages in `requirements-frozen-20261214.txt` are installed. The figure script needs only Matplotlib and reads every plotted value from the results file.
+`verify_b3.sh` checks the release invariants and replays the metrics and CP-SAT verdicts from the stored scores when the packages in `requirements-frozen-20261214.txt` are installed. Run `cd lean && lake build` to replay the Lean 4.33.1 proofs. The figure script needs only Matplotlib and reads every plotted value from the results file; if you regenerate results from scratch with `src/analyze_b3_v1_1.py`, run `src/make_figures.py` afterward so the v1.2.0 vector PDFs and matching PNGs overwrite the historical plots. The pinned `--creation-timestamp 1797379200` reproduces the exact PDF SHA-256 below.
 
 | File | SHA-256 |
 |---|---|
-| Preprint, `paper/paper.pdf` | `e56c3c0f7355c1c27a5bf80c8623e9c26da0b88dae1cde397f9c1d7fb440c004` |
+| Preprint, `paper/paper.pdf` | `3d4dafce4fef43d5819505a625adf3f5613aa8e2a83415bb9aec7487ce328e35` |
 | v1.1.0 results, `results/b3_v1_1_results.json` | `9135f07e21f8dd9684425924d634ce74669b74046b0dffdfa9f50db904fa3f0a` |
 | Historical v1.0.0 results, `results/v1_0_0_b3_results.json` | `523dff81bcb2a3a0f6399e22e54816b7db436ce9618b62bb7f97a840a38e3b8f` |
 
@@ -49,7 +49,7 @@ The additions follow the post-hoc amendment `protocol_amendment_v1_1.json`.
 
 - **Protocol governance (`DEV-01`–`DEV-04`).** The original gate, `min_clean_auroc_all_4_models >= 0.94`, failed on DINOv2-ViT-Small (0.9356, against 0.9565–0.9606 for the three CNNs). The release keeps `protocol.json` and the v1.0.0 results unchanged and reports `computational_integrity_passed: true` separately from `original_protocol_kill_gates_passed: false`.
 - **Factorial ablation.** All 8 arms (`000`–`111`) isolate straylight inversion (I), unsharp masking (U), and conditional blue gain (B, activated on 1,696/1,744 images). The release also adds `clean_unsharp_control` and the intermediate composite `elderly_mid_combo`. Across all 17 score archives in `results/`, this totals 118,592 deterministic float32 inferences.
-- **Patient-level, macular edema, and deduplicated analyses.** These cover 870 bilateral patients with zero fold leakage, standard referable DR (ICDR ≥ 2 or diabetic macular edema, DME), and 1,740 unique images. The DME labels mark 151 images, 8 of them DME-only with ICDR < 2, for 465/1,744 of all images, 463/1,740 of unique images, and 312/870 patients. They shift bilateral sensitivity by −0.2 to +1.2 pp and matched exam-grouped image-level sensitivity by −0.7 to +1.4 pp, and no qualitative finding changes.
+- **Patient-level, macular edema, and deduplicated analyses.** These cover 870 bilateral patients with zero fold leakage, standard referable DR (ICDR ≥ 2 or diabetic macular edema, DME), and 1,740 unique images. The DME labels mark 151 images, 8 of them DME-only with ICDR < 2, for 465/1,744 of all images, 463/1,740 of unique images, and 312/870 patients. Across the eight core conditions, they shift bilateral sensitivity by −0.2 to +1.2 pp and matched exam-grouped image-level sensitivity by −0.7 to +1.4 pp, and no qualitative finding changes.
 - **Alternative gates and hardened CP-SAT.** Every verdict requires a strict `OPTIMAL` or `INFEASIBLE` status and is 100% cross-verified by independent exhaustive prefix enumeration. Contrast-only ranking makes EfficientNet-B0 feasible at 35.8% capacity, so the impossibility result applies only to monotone-RIQS ranking.
 - **Replayable formal artifacts.** `lean/` contains 14 theorems (Lean 4.33.1, standard axioms only). `formalgen_replay/` contains sanitized proof sources (29 theorems, 55 declarations, commit `84c9d2a5`).
 
