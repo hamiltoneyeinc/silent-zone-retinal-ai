@@ -10,7 +10,7 @@ authors:
     affiliation: "Hamilton Eye Inc, Brandon & Plant City, FL, USA"
     email: "christopherhamiltonresearch@gmail.com"
 license: NOASSERTION
-version: "1.1.0"
-date-released: "2026-12-14"
-doi: "10.5281/zenodo.25206918"
+version: "1.2.0"
+date-released: "2026-12-17"
+doi: "10.5281/zenodo.25328571"
 repository-code: "https://github.com/hamiltoneyeinc/silent-zone-retinal-ai"

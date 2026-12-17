@@ -1,28 +1,73 @@
-# The Silent Zone of Retinal AI (v1.1.0)
+# The Silent Zone of Retinal AI
 
 **Quality-Passing Sensitivity Loss in Diabetic Retinopathy AI Under Simulated Anterior-Segment Optical Degradation and Capacity-Constrained Clinical Triage**
 
-> **Preprint v1.1.0 (not yet peer reviewed).** Author: Christopher Hamilton, O.D. (ORCID `0009-0007-5367-8615`; Hamilton Eye Inc, Brandon & Plant City, FL, USA; `christopherhamiltonresearch@gmail.com`).  
-> **Zenodo DOI (v1.1.0):** `https://doi.org/10.5281/zenodo.25206918` (Concept DOI: `https://doi.org/10.5281/zenodo.25076752`; Historical v1.0.0: `https://doi.org/10.5281/zenodo.25076753`).  
-> **License & IP Notice:** **Patent Pending** (U.S. Provisional Patent Application No. `64/217,178`, filed December 10, 2026). Released strictly under the [Academic & Non-Commercial Research License](LICENSE) (free for peer review and non-commercial academic reproduction; **no commercial use and no patent license granted**). For commercial, OEM, or regulatory-testing licensing, contact `christopherhamiltonresearch@gmail.com`.
+Christopher Hamilton, O.D. (ORCID [0009-0007-5367-8615](https://orcid.org/0009-0007-5367-8615)), Hamilton Eye Inc, Brandon & Plant City, FL, USA
 
-## What Is New in v1.1.0 (Post-Hoc Amendment `protocol_amendment_v1_1.json`)
-- **Transparent Protocol Governance (`DEV-01`–`DEV-04`):** Preserves historical `protocol.json` and `results/v1_0_0_b3_results.json` unchanged while transparently recording that the original `min_clean_auroc_all_4_models >= 0.94` gate failed on `DINOv2-ViT-Small` (`0.9356` vs. `0.9565–0.9606` for the three CNNs), separating `computational_integrity_passed: true` from `original_protocol_kill_gates_passed: false`.
-- **Complete `2³` Factorial Mitigation Ablation + Clean Control (`results/raw_scores_v1_1/`):** Explicitly isolates linear-light straylight inversion (`I`), unsharp masking (`U`), and conditional blue-channel gain (`B`, activated on `1,696/1,744` images) across all 8 factorial arms (`000`–`111`) plus `clean_unsharp_control` and intermediate composite severity (`elderly_mid_combo`) — `118,592` total deterministic float32 inferences across all 17 score archives packaged directly in `results/`.
-- **Zero-Leakage Bilateral Patient-Level (`N = 870`), Krause DME Standard Referable DR (`ICDR ≥ 2` or `DME = 1`), and Deduplicated (`N = 1,740`) Sensitivity Analyses:** Confirms all four models fall below `85.0%` bilateral patient-level sensitivity on mild elderly optics (`73.5%–78.6%`), and shows adding adjudicated DME (`151` DME-positive images; `8` DME-only with `ICDR < 2`, giving `465/1,744` all images, `463/1,740` unique images, and `312/870` patients) shifts bilateral sensitivity by `-0.2` to `+1.2 pp` and matched exam-grouped image-level sensitivity by `-0.7` to `+1.4 pp` without altering any qualitative finding.
-- **Alternative Open Quality Gates & Hardened CP-SAT Verification:** Requires strict `OPTIMAL`/`INFEASIBLE` solver status 100% cross-verified by independent exhaustive prefix enumeration; shows contrast-only ranking permits `EfficientNet-B0` feasibility at `35.8%` capacity, explicitly qualifying impossibility to monotone-`RIQS` ranking.
-- **Replayable Formal Verification Artifacts:** Includes full `lean/` library (14 theorems, Lean 4.33.1, standard axioms only) and sanitized `formalgen_replay/` proof sources (29 theorems, 55 declarations, commit `84c9d2a5`).
+[Paper (PDF)](paper/paper.pdf) · [Typst source](paper/paper.typ) · [Figure script](src/make_figures.py) · [Results](results/b3_v1_1_results.json) · [Lean proofs](lean/) · [License](LICENSE)
 
-## Dataset Credit, AI Disclosure & Epistemic Boundaries
-- **Messidor-2 Acknowledgment:** Kindly provided by the Messidor program partners (LaTIM laboratory / ADCIS; https://www.adcis.net/en/third-party/messidor/), accessed via `sngsfydy/Messidor2` (`rev 9eb332df`). Zero PHI.
-- **Dual AI Assistance Disclosure:** Multi-model AI assistants (Google Gemini, OpenAI Codex, Anthropic Claude) assisted software engineering, independent statistical/code auditing, and manuscript editing under complete human author oversight. No generative AI was used to synthesize, inpaint, or modify any clinical fundus image.
-- **Scope Boundary:** Forward optical perturbations are synthetic relative linear-RGB proxies rather than paired clinical photography; a staged 100-image blinded clinician gradability packet remains ungraded offline.
+- **Status:** preprint v1.2.0, not yet peer reviewed.
+- **Zenodo DOI (v1.2.0):** https://doi.org/10.5281/zenodo.25328571
+- **Concept DOI:** https://doi.org/10.5281/zenodo.25076752 (historical v1.1.0: https://doi.org/10.5281/zenodo.25206918; v1.0.0: https://doi.org/10.5281/zenodo.25076753)
 
-## Locked v1.1.0 Digests & One-Command Verification
-- **Preprint PDF (`paper/paper.pdf`) SHA-256:** `99e1f80adb9bb2e7c6fb6e1b5ebb39ee7e9e0b526be2274570ce380cbec91030`
-- **Canonical v1.1.0 Results (`results/b3_v1_1_results.json`) SHA-256:** `9135f07e21f8dd9684425924d634ce74669b74046b0dffdfa9f50db904fa3f0a`
-- **Historical v1.0.0 Results (`results/v1_0_0_b3_results.json`) SHA-256:** `523dff81bcb2a3a0f6399e22e54816b7db436ce9618b62bb7f97a840a38e3b8f`
+> **Patent Pending** (U.S. Provisional Patent Application No. 64/217,178, filed December 10, 2026). Released strictly under the [Academic & Non-Commercial Research License](LICENSE). It is free for peer review and non-commercial academic reproduction, with **no commercial use and no patent license granted**. For commercial, OEM, or regulatory-testing licensing, contact christopherhamiltonresearch@gmail.com.
+
+## Summary
+
+Automated quality gates are meant to keep unreadable retinal photographs away from diabetic retinopathy (DR) models. We simulate three common eye-surface and lens problems of older adults (tear-film irregularity, cataract straylight, and small-pupil defocus) on 1,744 Messidor-2 images and test four open-weight DR models.
+
+- **Passing images still lose sensitivity.** Under simulated degradation, 53.2%–72.4% of images pass the gate (12.9% under moderate elderly optics), while full-cohort sensitivity falls by 7.0–37.2 percentage points (pp).
+- **The loss holds per patient.** Under mild elderly optics, all four models fall below 85.0% sensitivity across 870 bilateral patients (73.5%–78.6%).
+- **Triage by this quality score does not fix it.** At overread caps of 5%–20%, no monotone-RIQS cutoff reaches 85.0% sensitivity under blur with vignetting or under the elderly composites.
+- **Restoration is a trade-off.** The full restoration bundle cuts total misses by 31%–54% but raises accepted false negatives from 15–27 to 64–74.
+
+## Reproduce
+
+Verify the released results, regenerate Figures 2–4, and compile the paper from the repository root:
 
 ```bash
 bash verify_b3.sh
+python3 src/make_figures.py
+typst compile paper/paper.typ paper/paper.pdf
+```
+
+`verify_b3.sh` checks the release invariants. It also replays the metrics and CP-SAT verdicts from the stored scores if the packages in `requirements-frozen-20261214.txt` are installed. The figure script needs only Matplotlib and reads every plotted value from the results file.
+
+| File | SHA-256 |
+|---|---|
+| Preprint, `paper/paper.pdf` | `e56c3c0f7355c1c27a5bf80c8623e9c26da0b88dae1cde397f9c1d7fb440c004` |
+| v1.1.0 results, `results/b3_v1_1_results.json` | `9135f07e21f8dd9684425924d634ce74669b74046b0dffdfa9f50db904fa3f0a` |
+| Historical v1.0.0 results, `results/v1_0_0_b3_results.json` | `523dff81bcb2a3a0f6399e22e54816b7db436ce9618b62bb7f97a840a38e3b8f` |
+
+## Release History
+
+- **v1.2.0 (2026-12-17):** Rewrites the manuscript for tighter exposition and upgrades Figures 2–4 to matched-width vector PDFs (with matching 300 DPI PNG exports generated by `src/make_figures.py`). All underlying v1.1.0 raw score archives (`results/raw_scores*`), canonical results (`results/b3_v1_1_results.json`), Lean 4 proofs (`lean/`), and FormalGen replay artifacts (`formalgen_replay/`) are byte-for-byte unchanged.
+
+## What v1.1.0 Added
+
+The additions follow the post-hoc amendment `protocol_amendment_v1_1.json`.
+
+- **Protocol governance (`DEV-01`–`DEV-04`).** The original gate, `min_clean_auroc_all_4_models >= 0.94`, failed on DINOv2-ViT-Small (0.9356, against 0.9565–0.9606 for the three CNNs). The release keeps `protocol.json` and the v1.0.0 results unchanged and reports `computational_integrity_passed: true` separately from `original_protocol_kill_gates_passed: false`.
+- **Factorial ablation.** All 8 arms (`000`–`111`) isolate straylight inversion (I), unsharp masking (U), and conditional blue gain (B, activated on 1,696/1,744 images). The release also adds `clean_unsharp_control` and the intermediate composite `elderly_mid_combo`. Across all 17 score archives in `results/`, this totals 118,592 deterministic float32 inferences.
+- **Patient-level, macular edema, and deduplicated analyses.** These cover 870 bilateral patients with zero fold leakage, standard referable DR (ICDR ≥ 2 or diabetic macular edema, DME), and 1,740 unique images. The DME labels mark 151 images, 8 of them DME-only with ICDR < 2, for 465/1,744 of all images, 463/1,740 of unique images, and 312/870 patients. They shift bilateral sensitivity by −0.2 to +1.2 pp and matched exam-grouped image-level sensitivity by −0.7 to +1.4 pp, and no qualitative finding changes.
+- **Alternative gates and hardened CP-SAT.** Every verdict requires a strict `OPTIMAL` or `INFEASIBLE` status and is 100% cross-verified by independent exhaustive prefix enumeration. Contrast-only ranking makes EfficientNet-B0 feasible at 35.8% capacity, so the impossibility result applies only to monotone-RIQS ranking.
+- **Replayable formal artifacts.** `lean/` contains 14 theorems (Lean 4.33.1, standard axioms only). `formalgen_replay/` contains sanitized proof sources (29 theorems, 55 declarations, commit `84c9d2a5`).
+
+## Data Credit, AI Disclosure, and Scope
+
+- **Messidor-2.** Kindly provided by the Messidor program partners (LaTIM laboratory / ADCIS; https://www.adcis.net/en/third-party/messidor/) and accessed via `sngsfydy/Messidor2` (rev `9eb332df`). Zero PHI.
+- **Dual AI assistance disclosure.** Multi-model AI assistants (Google Gemini, OpenAI Codex, Anthropic Claude) assisted with software engineering, independent statistical and code auditing, and manuscript editing under complete human author oversight. No generative AI was used to synthesize, inpaint, or modify any clinical fundus image.
+- **Scope.** The optical perturbations are synthetic relative linear-RGB proxies, not paired clinical photography. A staged 100-image blinded clinician gradability packet remains ungraded offline.
+
+## Citation
+
+```bibtex
+@misc{hamilton2026silentzone,
+  author    = {Hamilton, Christopher},
+  title     = {Quality-Passing Sensitivity Loss in Diabetic Retinopathy AI Under Simulated Anterior-Segment Optical Degradation and Capacity-Constrained Clinical Triage},
+  year      = {2026},
+  publisher = {Zenodo},
+  version   = {1.2.0},
+  doi       = {10.5281/zenodo.25328571}
+}
 ```
