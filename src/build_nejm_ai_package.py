@@ -343,9 +343,9 @@ def build_all(res: dict[str, Any], out_dir: Path, zenodo_v11_doi: str) -> dict[s
             "while raising accepted false negatives (15–27 to 64–74)."
         )
     abs_re = (
-        f"Clean AUROC was {min(cl_aucs):.3f}–{max(cl_aucs):.3f} (DINOv2 {pm('vit_small_dinov2','clean')['auroc']:.3f}, below the 0.94 gate), "
-        f"sensitivity {min(cl_sens):.1f}%–{max(cl_sens):.1f}%. Across perturbations, 53.2%–72.4% passed RIQS (12.9% moderate elderly), "
-        f"paired sensitivity fell {min(unmit_full_drops):.1f}–{max(unmit_full_drops):.1f} pp (paired passing drop ≤ 40.4 pp; "
+        f"Clean AUROC was {min(cl_aucs):.3f}–{max(cl_aucs):.3f} (DINOv2 {pm('vit_small_dinov2','clean')['auroc']:.3f}, <0.94 gate), "
+        f"sensitivity {min(cl_sens):.1f}%–{max(cl_sens):.1f}%. Across core single/mild perturbations, 53.2%–72.4% passed RIQS (29.2% intermediate; 12.9% moderate), "
+        f"paired sensitivity fell {min(unmit_full_drops):.1f}–{max(unmit_full_drops):.1f} pp (paired passing ≤40.4 pp; "
         f"condition-specific 40.0 pp, n = 57), and bilateral sensitivity fell below 85.0% in all models on mild elderly optics (73.5%–78.6%). "
         f"Mean referable-DR scores fell in 20/20 unmitigated cells; {min(mild_full_i2):.1f}%–{max(mild_full_i2):.1f}% of mild full-cohort flips were ICDR 2. "
         f"Monotone-RIQS triage was infeasible at 5%–20% caps under blur/vignetting and elderly composites. {fac_short}"
@@ -445,13 +445,15 @@ def build_all(res: dict[str, Any], out_dir: Path, zenodo_v11_doi: str) -> dict[s
             "(ICDR ≥ 2 or DME), and (4) alternative open gates (RIQS 1st/2.5th/5th/10th percentiles, sharpness-only p5, contrast-only p5). "
             "To separate calibration drift from threshold-resistant discrimination loss, we also refit out-of-fold thresholds on each "
             "degraded condition (target specificity ≥ 85.0%). Proportions carry nominal 95% Wilson intervals; paired sensitivity "
-            "differences on common image sets use Newcombe Method 10 95% intervals^{20} supplemented by 2,000-draw patient-cluster "
-            "bootstrap intervals (870 exams) and exact two-sided McNemar tests. For clinical triage, OR-Tools CP-SAT (requiring "
+            "differences on common image sets (full-cohort, passing-only, and factorial arm-to-arm contrasts) use Newcombe Method 10 95% intervals^{20}; "
+            "clean-versus-core-condition and passing-only paired comparisons carry exact two-sided McNemar tests, and the seven clean-versus-core-condition "
+            "full-cohort comparisons per model additionally carry 2,000-draw patient-cluster bootstrap intervals (870 exams). For clinical triage, OR-Tools CP-SAT (requiring "
             "strict OPTIMAL or INFEASIBLE status and verified 100% against independent exhaustive distinct-score prefix enumeration) "
             "tested whether any monotone quality-score abstention cutoff respecting all-image overread capacity C ∈ {5%, 10%, 15%, "
             "20%, 30% [prespecified], 40% [exploratory]} could jointly meet the 85.0% sensitivity and 82.5% specificity reference "
-            "benchmarks even assuming 100% specialist accuracy on overread. Underlying contrast and mixture-tipping inequalities "
-            "were independently checked in Lean 4.33.1 (14 theorems, standard axioms only) and FormalGen (29 theorems; Section S3).^{24,25}"
+            "benchmarks even assuming 100% specialist accuracy on overread. Underlying contrast, mixture-tipping, and overread-capacity "
+            "inequalities were checked in Lean 4.33.1 (14 theorems, standard axioms only), while FormalGen (29 theorems; Section S3) "
+            "independently verified the forward optical map and linear-light contrast recovery.^{24,25}"
         ),
     ]
 
@@ -544,7 +546,7 @@ def build_all(res: dict[str, Any], out_dir: Path, zenodo_v11_doi: str) -> dict[s
             f"bilateral patient level (N = 870 unique patients, zero fellow-eye leakage, both-eye RIQS gate, either-eye positive; "
             f"Figure 2B, Table S5): clean patient-level sensitivity was 88.7%–92.6% (AUROC 0.937–0.960), but under mild elderly optics "
             f"(36.7% both-eye pass rate, n = 103 positive patients) every model fell below 85.0% in both full-cohort (73.5%–78.6%) and "
-            f"both-eye passing sensitivity (75.7%–79.6%). Incorporating Krause et al. adjudicated macular edema (standard referable DR, "
+            f"both-eye passing sensitivity (75.7%–79.6%). Across the eight core conditions, incorporating Krause et al. adjudicated macular edema (standard referable DR, "
             f"n = 465/1,744 all images, 463/1,740 unique images, 312/870 patients) shifted bilateral patient-level sensitivity by "
             f"{min(ex_dme_d):+.1f} to {max(ex_dme_d):+.1f} pp (exam-grouped image-level {min(img_dme_d):+.1f} to {max(img_dme_d):+.1f} pp) "
             f"without altering qualitative conclusions, and removing the four exact duplicate images (N = 1,740, refitted or original "
@@ -588,7 +590,7 @@ def build_all(res: dict[str, Any], out_dir: Path, zenodo_v11_doi: str) -> dict[s
             "alone cannot serve as a clinical safety metric—our factorial ablation and original-57 versus newly-admitted-319 "
             "decomposition show that optical enhancement or permissive gating can simultaneously reduce total missed cases and improve "
             "accuracy on already-passing eyes while inflating absolute accepted-pool false negatives if thresholds remain frozen. "
-            "Third, when moderate anterior-segment optics are prevalent, monotone quality-score abstention alone cannot meet 85.0% "
+            "Third, across the tested uniformly degraded cohorts (blur/vignetting and elderly composites), monotone quality-score abstention alone cannot meet 85.0% "
             "sensitivity within realistic 5%–20% primary-care overread budgets, underscoring the value of pre-capture optical "
             "optimization alongside optics-aware calibration."
         ),
@@ -644,7 +646,7 @@ def build_all(res: dict[str, Any], out_dir: Path, zenodo_v11_doi: str) -> dict[s
     doi_disp = f"https://doi.org/{zenodo_v11_doi}" if zenodo_v11_doi and "TBD" not in zenodo_v11_doi else "https://doi.org/10.5281/zenodo.25076752 (concept DOI)"
     cover_md = f"""# Cover Letter — NEJM AI Original Article Submission
 
-**Date:** December 14, 2026  
+**Date:** December 17, 2026  
 **To:** Editorial Team, *NEJM AI*  
 **Submission Portal:** ScholarOne (`https://mc05.manuscriptcentral.com/nejm-ai`)  
 **Article Type:** Original Article  
@@ -964,13 +966,15 @@ christopherhamiltonresearch@gmail.com
                 if cp["feasible"]:
                     row.append(f"OPT ({cp['min_abstain_pct_if_feasible']:.1f}%, m={cp['min_abstain_images_if_feasible']})")
                 else:
-                    row.append(f"INF (≤{cp['max_achievable_sens_pct']:.1f}%)")
+                    n_pos = pm(mk, "clean")["sens"]["n"]
+                    exact_max = 100.0 * round(cp["max_achievable_sens_pct"] * n_pos / 100.0) / n_pos
+                    row.append(f"INF ({exact_max:.1f}%)")
             s3_rows.append(row)
     ts3 = sup_doc.add_table(rows=1, cols=8)
     style_table(ts3, s3_h, s3_rows, font_pt=7.4, col_widths=[1.8, 1.15, 1.12, 1.12, 1.12, 1.12, 1.12, 1.15])
     add_rich_paragraph(
         sup_doc,
-        "OPT (pct%, m=images): CP-SAT OPTIMAL with minimum abstention share and image count achieving ≥ 85.0% sensitivity (TP ≥ 389) and ≥ 82.5% specificity (TN ≥ 1,062) under idealized 100% specialist overread; INF (≤sens%): CP-SAT INFEASIBLE with maximum achievable sensitivity under cap. Every cell verified identically by exhaustive distinct-score prefix enumeration.",
+        "OPT (pct%, m=images): CP-SAT OPTIMAL with minimum abstention share and image count achieving ≥ 85.0% sensitivity (TP ≥ 389) and ≥ 82.5% specificity (TN ≥ 1,062) under idealized 100% specialist overread; INF (sens%): CP-SAT INFEASIBLE with maximum achievable sensitivity under cap (rounded directly from exact integer counts). Every cell verified identically by exhaustive distinct-score prefix enumeration.",
         size_pt=7.8,
         italic=True,
     )
@@ -1108,12 +1112,17 @@ christopherhamiltonresearch@gmail.com
         mm = cmix[mk]["elderly_mild_combo"]
         md = cmix[mk]["elderly_mod_combo"]
         mid_s = pm(mk, "elderly_mid_combo")["sens"]["pct_1d"] if has_mid else "—"
+        s_cl = 100.0 * pm(mk, "clean")["sens"]["k"] / pm(mk, "clean")["sens"]["n"]
+        s_mi = 100.0 * pm(mk, "elderly_mild_combo")["sens"]["k"] / pm(mk, "elderly_mild_combo")["sens"]["n"]
+        s_mo = 100.0 * pm(mk, "elderly_mod_combo")["sens"]["k"] / pm(mk, "elderly_mod_combo")["sens"]["n"]
+        tip_mi = 100.0 * (s_cl - 85.0) / (s_cl - s_mi)
+        tip_mo = 100.0 * (s_cl - 85.0) / (s_cl - s_mo)
         s7_rows.append([
             mlbl,
             f"{mm['alpha_10pct']:.1f}% / {mm['alpha_20pct']:.1f}% / {mm['alpha_30pct']:.1f}%",
-            f"≈ {tips[mk]['elderly_mild_combo']:.1f}%",
+            f"≈ {tip_mi:.1f}%",
             f"{md['alpha_10pct']:.1f}% / {md['alpha_20pct']:.1f}% / {md['alpha_30pct']:.1f}%",
-            f"≈ {tips[mk]['elderly_mod_combo']:.1f}%",
+            f"≈ {tip_mo:.1f}%",
             f"{pm(mk,'clean')['sens']['pct_1d']}% → {pm(mk,'elderly_mild_combo')['sens']['pct_1d']}% → {mid_s}% → {pm(mk,'elderly_mod_combo')['sens']['pct_1d']}%",
         ])
     ts7 = sup_doc.add_table(rows=1, cols=6)

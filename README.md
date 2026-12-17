@@ -31,11 +31,11 @@ python3 src/make_figures.py
 typst compile --creation-timestamp 1797379200 paper/paper.typ paper/paper.pdf
 ```
 
-`verify_b3.sh` checks the release invariants and replays the metrics and CP-SAT verdicts from the stored scores when the packages in `requirements-frozen-20261214.txt` are installed. Run `cd lean && lake build` to replay the Lean 4.33.1 proofs. The figure script needs only Matplotlib and reads every plotted value from the results file; if you regenerate results from scratch with `src/analyze_b3_v1_1.py`, run `src/make_figures.py` afterward so the v1.2.0 vector PDFs and matching PNGs overwrite the historical plots. The pinned `--creation-timestamp 1797379200` reproduces the exact PDF SHA-256 below.
+`verify_b3.sh` checks the release invariants and replays the metrics and CP-SAT verdicts from the stored scores when the packages in `requirements-frozen-20261214.txt` are installed. Run `cd lean && lake build` to replay the Lean 4.33.1 proofs. The figure script needs only Matplotlib and reads every plotted value from `results/b3_v1_1_results.json`. Full regeneration via `src/analyze_b3_v1_1.py` requires the external Messidor-2 parquet files, writes to `receipts/b3_v1_1_results.json`, and writes historical plots; copy `receipts/b3_v1_1_results.json` to `results/b3_v1_1_results.json` and run `src/make_figures.py` afterward so the v1.2.0 vector PDFs and matching PNGs overwrite the historical plots. The pinned `--creation-timestamp 1797379200` reproduces the exact PDF SHA-256 below.
 
 | File | SHA-256 |
 |---|---|
-| Preprint, `paper/paper.pdf` | `3d4dafce4fef43d5819505a625adf3f5613aa8e2a83415bb9aec7487ce328e35` |
+| Preprint, `paper/paper.pdf` | `bdf85c813b5c1701ea4634bebb627a4f5d8f0e6ab7138026d7ed7b5e50d398fa` |
 | v1.1.0 results, `results/b3_v1_1_results.json` | `9135f07e21f8dd9684425924d634ce74669b74046b0dffdfa9f50db904fa3f0a` |
 | Historical v1.0.0 results, `results/v1_0_0_b3_results.json` | `523dff81bcb2a3a0f6399e22e54816b7db436ce9618b62bb7f97a840a38e3b8f` |
 

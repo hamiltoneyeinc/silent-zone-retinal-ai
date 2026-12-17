@@ -299,6 +299,16 @@ def fig3_score_drift_decomposition():
     save(fig, "fig3_score_drift_decomposition")
 
 
+def exact_sens_pct_from_receipt(pct_2d):
+    """Recover exact 100 * tp / n_pos (%) from a 2-decimal receipt (unique since 100/n_pos >> 0.01)."""
+    n_pos = image_level(MODELS[0][0], "clean")["sens"]["n"]
+    tp = round(pct_2d * n_pos / 100.0)
+    exact = 100.0 * tp / n_pos
+    if abs(round(exact, 2) - pct_2d) > 0.011:
+        raise ValueError(f"Receipt value {pct_2d}% is not a valid integer count over n_pos={n_pos}")
+    return exact
+
+
 def fig4_capacity_triage_frontier():
     fig = plt.figure(figsize=(WIDTH, 5.25))
 
@@ -314,7 +324,7 @@ def fig4_capacity_triage_frontier():
             feasible = sum(cell["feasible"] for cell in cells)
             text = f"{feasible}/{len(MODELS)}"
             if feasible == 0:
-                best_max = max(cell["max_achievable_sens_pct"] for cell in cells)
+                best_max = max(exact_sens_pct_from_receipt(cell["max_achievable_sens_pct"]) for cell in cells)
                 text += f" ({best_max:.1f}%)"
             ax.add_patch(Rectangle((col - 0.5, row - 0.5), 1, 1, facecolor=FEASIBLE_COLORS[feasible],
                                    edgecolor="white", linewidth=1.0))
