@@ -56,7 +56,7 @@ The additions follow the post-hoc amendment `protocol_amendment_v1_1.json`.
 ## Data Credit, AI Disclosure, and Scope
 
 - **Messidor-2.** Kindly provided by the Messidor program partners (LaTIM laboratory / ADCIS; https://www.adcis.net/en/third-party/messidor/) and accessed via `sngsfydy/Messidor2` (rev `9eb332df`). Zero PHI.
-- **Dual AI assistance disclosure.** Multi-model AI assistants (Google Gemini, OpenAI Codex, Anthropic Claude) assisted with software engineering, independent statistical and code auditing, and manuscript editing under complete human author oversight. No generative AI was used to synthesize, inpaint, or modify any clinical fundus image.
+- **AI assistance.** AI tools assisted with software implementation, verification scripting, and manuscript preparation. Every reported result passed independent deterministic checks, and the author takes full responsibility for all claims. No generative AI was used to synthesize, inpaint, or modify any clinical fundus image.
 - **Scope.** The optical perturbations are synthetic relative linear-RGB proxies, not paired clinical photography. A staged 100-image blinded clinician gradability packet remains ungraded offline.
 
 ## Citation
